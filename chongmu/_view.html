@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>view</title>
+<style>
+  html,body{margin:0;padding:0;background:#f4f6fa}
+  iframe{display:block;border:0;background:#fff;margin:0 auto}
+</style>
+</head>
+<body>
+<iframe id="f" title="view"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get("w") || "390", 10);
+  var h = parseInt(q.get("h") || "844", 10);
+  var y = parseInt(q.get("y") || "0", 10);
+  var f = document.getElementById("f");
+  f.width = w; f.height = h;
+  f.src = "index.html#k=Pi855PdgEX1MllgTZWPCykEdfvj_N7lTeKU42XCq_ic";
+  f.addEventListener("load", function(){
+    setTimeout(function(){
+      try { f.contentWindow.scrollTo(0, y); } catch (e) {}
+    }, 600);
+  });
+})();
+</script>
+</body>
+</html>
