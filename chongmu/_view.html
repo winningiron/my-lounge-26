@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>view</title>
+<style>
+  html,body{margin:0;padding:0;background:#2b2f36}
+  #f{display:block;margin:0 auto;border:0;background:#fff}
+</style>
+</head>
+<body>
+<iframe id="f" src="./index.html"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get("w") || "390", 10);
+  var h = parseInt(q.get("h") || "844", 10);
+  var f = document.getElementById("f");
+  f.style.width = w + "px";
+  f.style.height = h + "px";
+  f.src = "./index.html" + (location.hash || "");
+})();
+</script>
+</body>
+</html>
