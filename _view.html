@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>view</title>
+<style>
+  html,body{margin:0;padding:0;background:#8b95a1}
+  iframe{display:block;border:0;background:#fff}
+</style>
+</head>
+<body>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get("w") || "1280", 10);
+  var h = parseInt(q.get("h") || "900", 10);
+  var f = document.createElement("iframe");
+  f.width = w; f.height = h;
+  f.src = "/chongmu/" + (location.hash || "");
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
