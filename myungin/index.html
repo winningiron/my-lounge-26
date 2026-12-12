@@ -252,7 +252,7 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 #publicView .badge{border-radius:0;letter-spacing:.05em;font-weight:600;font-size:11px}
 
 /* 03 갤러리 */
-.gallery{columns:3;column-gap:14px}
+.gallery{columns:4;column-gap:14px}
 .ph{
   position:relative;padding:0;border:none;border-radius:14px;overflow:hidden;background:#e9e3d6;
   cursor:zoom-in;display:block;width:100%;height:auto;margin:0 0 14px;
@@ -293,17 +293,6 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .way-map img{width:100%;height:auto;display:block;transition:transform .6s ease}
 .way-map:hover img{transform:scale(1.02)}
 .way-map:after{display:none}
-/* 갤러리 마지막 칸 — 오시는 길 약도 (좁은 화면에서는 사진 아래 전체 폭) */
-.gallery-map{max-width:640px}
-@media(max-width:980px){
-  .gallery-map{column-span:all;-webkit-column-span:all;max-width:none;margin:4px 0 0}
-}
-.ph.map-ph:after{display:none}
-.ph.map-ph span{
-  right:auto;left:10px;bottom:10px;padding:3px 9px;border-radius:999px;
-  background:rgba(255,253,248,.9);color:#3d4a40;font-size:11px;text-shadow:none;
-  box-shadow:0 1px 3px rgba(22,48,36,.12)
-}
 #lightbox{position:fixed;inset:0;background:rgba(8,13,10,.97);z-index:300;display:flex;align-items:center;justify-content:center;padding:56px 18px 24px;flex-direction:column;gap:12px;touch-action:pan-y}
 #lightbox img{
   max-width:100%;max-height:74vh;border-radius:0;box-shadow:0 20px 60px rgba(0,0,0,.5);
@@ -770,7 +759,6 @@ footer.ft .sp{flex:1}
         <button class="ph" data-caption="복도와 연습실 입구"><img src="assets/photos/hall_rail.webp" width="2000" height="1333" alt="복도와 연습실 입구" loading="lazy"><span>복도와 연습실 입구</span></button>
         <button class="ph" data-caption="도어락 · 개인방 출입"><img src="assets/photos/doorlock.webp" width="2000" height="1429" alt="도어락 · 개인방 출입" loading="lazy"><span>도어락 · 개인방 출입</span></button>
         <button class="ph" data-caption="복도 끝"><img src="assets/photos/hall_rail_rev.webp" width="2000" height="1333" alt="복도 끝" loading="lazy"><span>복도 끝</span></button>
-        <button class="ph map-ph gallery-map" data-caption="오시는 길 약도"><img src="assets/way-map.jpg" width="1824" height="1376" alt="명인국악연습실 오시는 길 약도" loading="lazy"><span>오시는 길 약도</span></button>
       </div>
     </div>
   </section>
