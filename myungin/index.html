@@ -271,7 +271,7 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 }
 /* 오시는 길 약도 */
 .route{
-  display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;
   margin:0 0 30px
 }
 .route-txt .eyebrow{margin:0 0 12px}
@@ -293,6 +293,11 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .way-map img{width:100%;height:auto;display:block;transition:transform .6s ease}
 .way-map:hover img{transform:scale(1.02)}
 .way-map:after{display:none}
+/* 갤러리 마지막 칸 — 오시는 길 약도 (좁은 화면에서는 사진 아래 전체 폭) */
+.gallery-map{max-width:640px}
+@media(max-width:980px){
+  .gallery-map{column-span:all;-webkit-column-span:all;max-width:none;margin:4px 0 0}
+}
 .ph.map-ph:after{display:none}
 .ph.map-ph span{
   right:auto;left:10px;bottom:10px;padding:3px 9px;border-radius:999px;
@@ -398,21 +403,28 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 /* 카카오톡 1:1 오픈채팅 바로 연결 */
 .cc-rows-kakao{border-top:0;margin-top:26px}
 .cc-row.cc-kakao{
-  align-items:center;padding:13px 13px;margin:2px -13px 0;border-radius:9px;border-bottom:0;
-  background:rgba(244,239,227,.05);box-shadow:inset 0 0 0 1px rgba(244,239,227,.15);
+  align-items:center;gap:13px;padding:12px 14px;margin:2px -13px 0;border-radius:12px;border-bottom:0;
+  background:rgba(254,229,0,.12);box-shadow:inset 0 0 0 1px rgba(254,229,0,.58);
   text-decoration:none;-webkit-tap-highlight-color:transparent;
   transition:background .2s ease,box-shadow .2s ease
 }
-.cc-row.cc-kakao b small{
-  display:block;margin-top:3px;font-size:11px;font-weight:400;letter-spacing:.05em;
-  color:rgba(244,239,227,.55)
+.cc-row.cc-kakao .kk-ic{
+  display:flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;min-width:0;
+  border-radius:50%;background:#FEE500;box-shadow:0 4px 14px rgba(0,0,0,.32);letter-spacing:0;line-height:0
 }
-.cc-row.cc-kakao em{display:inline-flex;align-items:center;gap:5px;transition:transform .2s ease,color .2s ease}
+.cc-row.cc-kakao .kk-ic svg{display:block;width:25px;height:25px}
+.cc-row.cc-kakao b{color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em}
+.cc-row.cc-kakao b small{
+  display:block;margin-top:4px;font-size:11.5px;font-weight:500;letter-spacing:.03em;white-space:nowrap;
+  color:rgba(254,229,0,.86)
+}
+.cc-row.cc-kakao em{display:inline-flex;align-items:center;gap:5px;color:#FEE500;font-weight:800;transition:transform .2s ease,color .2s ease}
 .cc-row.cc-kakao em i{font-style:normal;font-size:13px;line-height:1}
-.cc-row.cc-kakao:hover{background:rgba(244,239,227,.1);box-shadow:inset 0 0 0 1px rgba(201,180,138,.5)}
-.cc-row.cc-kakao:hover em{color:#f7f3e9;transform:translateX(3px)}
-.cc-row.cc-kakao:active{background:rgba(244,239,227,.15)}
-.cc-row.cc-kakao:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;background:rgba(244,239,227,.1)}
+.cc-row.cc-kakao:hover{background:rgba(254,229,0,.2);box-shadow:inset 0 0 0 1px rgba(254,229,0,.9)}
+.cc-row.cc-kakao:hover b{color:#fff}
+.cc-row.cc-kakao:hover em{color:#fff;transform:translateX(3px)}
+.cc-row.cc-kakao:active{background:rgba(254,229,0,.26)}
+.cc-row.cc-kakao:focus-visible{outline:2px solid #FEE500;outline-offset:2px;background:rgba(254,229,0,.2)}
 .cc-note{margin:auto 0 0;padding-top:24px;font-size:12.5px;line-height:1.8;color:rgba(244,239,227,.64)}
 
 /* 푸터 */
@@ -553,12 +565,21 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .iconrow button:hover,.iconrow a.lk:hover{border-color:var(--brand)}
 .hintline{font-size:12px;color:var(--gray);margin-top:6px;line-height:1.5}
 
-.gen{display:grid;grid-template-columns:320px 1fr;gap:14px;align-items:start}
-.gen .out{min-height:260px;font-size:14.5px;line-height:1.6;white-space:pre-wrap}
-.gen-types{display:flex;flex-direction:column;gap:6px}
-.gt{text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;font-size:13.5px;font-weight:800;color:#33413a}
-.gt.on{border-color:var(--brand);background:var(--brand-s);color:var(--brand-d)}
+.gen-one{max-width:940px;margin:0 auto}
+.gpick .qh,.card .qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.gpick .qh b,.card .qh b{font-size:14px;font-weight:900}
+.gpick select{font-size:16px;font-weight:800;padding:12px 13px;border-radius:12px}
+.gen-types{display:flex;flex-direction:column;gap:7px}
+.gt-wrap{border:1px solid transparent;border-radius:14px}
+.gt-wrap.on{border-color:#bfd9c8;background:#f4faf6;padding:5px}
+.gt{position:relative;display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 40px 11px 13px;font-size:13.5px;font-weight:800;color:#33413a}
+.gt.on{border-color:var(--brand);background:var(--brand);color:#fff}
 .gt small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:2px}
+.gt.on small{color:rgba(255,255,255,.84)}
+.gt .gt-ar{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;opacity:.5;transition:transform .15s ease}
+.gt.on .gt-ar{opacity:1;transform:translateY(-50%) rotate(180deg)}
+.gen-panel{margin-top:9px;border-top:1px solid #d7e6dc;padding-top:12px}
+.gen-panel .out{width:100%;min-height:230px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
 .preview{background:#11161c;border-radius:14px;padding:10px;margin-top:12px}
 .preview img{width:100%;border-radius:8px}
 
@@ -749,7 +770,7 @@ footer.ft .sp{flex:1}
         <button class="ph" data-caption="복도와 연습실 입구"><img src="assets/photos/hall_rail.webp" width="2000" height="1333" alt="복도와 연습실 입구" loading="lazy"><span>복도와 연습실 입구</span></button>
         <button class="ph" data-caption="도어락 · 개인방 출입"><img src="assets/photos/doorlock.webp" width="2000" height="1429" alt="도어락 · 개인방 출입" loading="lazy"><span>도어락 · 개인방 출입</span></button>
         <button class="ph" data-caption="복도 끝"><img src="assets/photos/hall_rail_rev.webp" width="2000" height="1333" alt="복도 끝" loading="lazy"><span>복도 끝</span></button>
-        <button class="ph map-ph" data-caption="오시는 길 약도"><img src="assets/way-map.jpg" width="1824" height="1376" alt="명인국악연습실 오시는 길 약도" loading="lazy"><span>오시는 길 약도</span></button>
+        <button class="ph map-ph gallery-map" data-caption="오시는 길 약도"><img src="assets/way-map.jpg" width="1824" height="1376" alt="명인국악연습실 오시는 길 약도" loading="lazy"><span>오시는 길 약도</span></button>
       </div>
     </div>
   </section>
@@ -761,14 +782,14 @@ footer.ft .sp{flex:1}
         <h2>찾아오시는 길</h2>
       </div>
       <div class="route">
-        <div class="route-txt">
-          <p class="eyebrow"><span>Way</span></p>
-          <p class="route-lead">국립국악고등학교에서 <b>논현로8길</b>로 들어와 개포119안전센터·닭한마리 앞을 지나면, 3층 건물이 나옵니다.</p>
-          <p class="route-note">약도를 누르면 크게 볼 수 있습니다. 지도 앱에서 <b>명인국악연습실</b>을 검색하셔도 됩니다.</p>
-        </div>
         <button type="button" class="way-map ph" data-caption="오시는 길 약도">
           <img src="assets/way-map.jpg" width="1824" height="1376" alt="명인국악연습실 오시는 길 약도 — 국립국악고등학교에서 논현로8길을 따라 3층 건물" loading="lazy">
         </button>
+        <div class="route-txt">
+          <p class="eyebrow"><span>Way</span></p>
+          <p class="route-lead">국립국악고등학교에서 <b>논현로8길</b>로 들어와<br>개포119안전센터·닭한마리 앞을 지나면<br>3층 건물이 나옵니다.</p>
+          <p class="route-note">약도를 누르면 크게 볼 수 있습니다. 지도 앱에서 <b>명인국악연습실</b>을 검색하셔도 됩니다.</p>
+        </div>
       </div>
       <div class="visit">
         <div class="card addr-card">
@@ -797,7 +818,7 @@ footer.ft .sp{flex:1}
           </div>
           <div class="cc-rows cc-rows-kakao">
             <a class="cc-row cc-kakao" href="https://open.kakao.com/o/srojb50i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 1:1 오픈채팅으로 문의하기 (새 창)">
-              <span>카카오톡</span>
+              <span class="kk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" focusable="false"><path fill="#3C1E1E" d="M12 3.05c-5.23 0-9.47 3.25-9.47 7.26 0 2.55 1.66 4.79 4.16 6.08-.18.68-.67 2.48-.77 2.86-.12.47.17.46.36.34.15-.1 2.4-1.63 3.38-2.3.75.11 1.54.17 2.34.17 5.23 0 9.47-3.25 9.47-7.26S17.23 3.05 12 3.05z"/></svg></span>
               <b>1:1 오픈채팅 문의<small>명인국악연습실</small></b>
               <em>바로 연결 <i>→</i></em>
             </a>
@@ -885,30 +906,33 @@ footer.ft .sp{flex:1}
     </div>
 
     <div id="tab-msg" class="hide">
-      <div class="gen">
-        <div>
-          <div class="card">
-            <div style="font-weight:900;font-size:14px;margin-bottom:8px">종류</div>
-            <div class="gen-types" id="genTypes"></div>
-            <div class="field" style="margin-top:12px"><label>방 선택</label><select id="genRoom"></select></div>
-            <div id="genExtra"></div>
-          </div>
+      <div class="gen-one">
+        <div class="card gpick">
+          <div class="qh"><b>방 선택</b><span class="muted">방을 먼저 고르면 아래 보낼 문구에 바로 반영됩니다</span></div>
+          <div class="field"><select id="genRoom"></select></div>
+          <div id="genExtra"></div>
         </div>
-        <div class="card">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <div style="font-weight:900;font-size:14px">보낼 문구</div>
-            <span class="muted" style="font-size:12px">고친 뒤 복사해도 됩니다</span>
-          </div>
-          <textarea class="out field" id="genOut" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap"></textarea>
-          <div class="actions" style="margin-top:10px">
-            <button class="btn sm" id="btnCopyMsg">텍스트 복사</button>
-            <button class="btn sm ghost" id="btnPngPreview">미리보기</button>
-            <button class="btn sm ghost" id="btnPngMsg">PNG 이미지 저장</button>
-            <button class="btn sm ghost" id="btnSmsMsg">문자앱 열기</button>
-          </div>
-          <div class="preview hide" id="pngPreview"><img id="pngImg" alt="안내문 미리보기"></div>
-          <p class="hintline">PNG는 휴대폰 갤러리에 저장됩니다. 카카오톡·문자로 그대로 보내면 됩니다.</p>
+        <div class="card" style="margin-top:12px">
+          <div class="qh"><b>안내문 종류</b><span class="muted">누르면 바로 그 아래에 보낼 문구가 열립니다</span></div>
+          <div class="gen-types" id="genTypes"></div>
         </div>
+      </div>
+
+      <!-- 보낼 문구 — 선택한 종류 바로 아래로 옮겨집니다 -->
+      <div class="gen-panel hide" id="genPanel">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="font-weight:900;font-size:14px">보낼 문구</div>
+          <span class="muted" style="font-size:12px">고친 뒤 복사해도 됩니다</span>
+        </div>
+        <textarea class="out field" id="genOut" style="margin-top:8px;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap"></textarea>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn sm" id="btnCopyMsg">텍스트 복사</button>
+          <button class="btn sm ghost" id="btnPngPreview">미리보기</button>
+          <button class="btn sm ghost" id="btnPngMsg">PNG 이미지 저장</button>
+          <button class="btn sm ghost" id="btnSmsMsg">문자앱 열기</button>
+        </div>
+        <div class="preview hide" id="pngPreview"><img id="pngImg" alt="안내문 미리보기"></div>
+        <p class="hintline">PNG는 휴대폰 갤러리에 저장됩니다. 카카오톡·문자로 그대로 보내면 됩니다.</p>
       </div>
     </div>
 
@@ -1317,13 +1341,12 @@ footer.ft .sp{flex:1}
     var occ = occupiedRooms();
     var paid = occ.filter(function (r) { return isPaid(r); });
     var late = occ.filter(function (r) { return isLate(r); });
-    var expect = occ.reduce(function (s, r) { return s + num(r.fee); }, 0);
-    var got = paid.reduce(function (s, r) { return s + num(r.fee); }, 0);
+    var waiting = (S.data.waitlist || []).length;
     return [
       '<div class="stat"><div class="k">입실</div><div class="v">' + occ.length + '<small> / 9실</small></div></div>',
       '<div class="stat good"><div class="k">이번 달 입금</div><div class="v">' + paid.length + '<small> / ' + occ.length + "실</small></div></div>",
       '<div class="stat ' + (late.length ? "bad" : "") + '"><div class="k">미납</div><div class="v">' + late.length + '<small>실</small></div></div>',
-      '<div class="stat"><div class="k">이번 달 예정 수입</div><div class="v">' + won(expect) + '<small>원</small></div></div>'
+      '<div class="stat' + (waiting ? " good" : "") + '"><div class="k">대기자</div><div class="v">' + waiting + '<small>명</small></div></div>'
     ].join("");
   }
 
@@ -1736,28 +1759,60 @@ footer.ft .sp{flex:1}
     { k: "contactParent", t: "학부모 연락처 요청", s: "학부모 연락처 받을 때" },
     { k: "contactBoth", t: "학생 · 학부모 함께 요청", s: "둘 다 필요할 때" }
   ];
-  function renderGen() {
+  function buildGenTypes() {
     var box = $("#genTypes"); if (!box) return;
     box.innerHTML = GEN_TYPES.map(function (g) {
-      return '<button class="gt' + (S.gen.type === g.k ? " on" : "") + '" data-gen="' + g.k + '">' + g.t + "<small>" + g.s + "</small></button>";
+      return '<div class="gt-wrap" data-wrap="' + g.k + '">' +
+        '<button type="button" class="gt" data-gen="' + g.k + '" aria-expanded="false" aria-controls="genPanel">' + g.t +
+        '<small>' + g.s + '</small><i class="gt-ar" aria-hidden="true">▾</i></button>' +
+        '<div class="gt-slot"></div></div>';
     }).join("");
+  }
+  function renderGen() {
+    var box = $("#genTypes"); if (!box) return;
+    if (!box.dataset.built) { buildGenTypes(); box.dataset.built = "1"; }
+
     var sel = $("#genRoom");
     if (sel) {
-      sel.innerHTML = ROOMS.map(function (r) {
-        return '<option value="' + r.id + '"' + (S.gen.room === r.id ? " selected" : "") + ">" + r.id + "실 (" + r.dims + ")</option>";
+      var opts = ROOMS.map(function (r) {
+        return '<option value="' + r.id + '">' + r.id + "실 (" + r.dims + ")</option>";
       }).join("");
+      if (sel.innerHTML !== opts) sel.innerHTML = opts;
+      if (sel.value !== S.gen.room) sel.value = S.gen.room;
     }
+
     var extra = $("#genExtra");
     if (extra) {
-      if (S.gen.type === "contract" || S.gen.type === "unpaid2") {
-        var r = roomById(S.gen.room) || {};
-        extra.innerHTML = '<div class="row2"><div class="field"><label>납부일</label><input id="genDay" inputmode="numeric" value="' + (num(r.dueDay) || "") + '"></div>' +
-          '<div class="field"><label>금액 (만원)</label><input id="genMan" inputmode="numeric" value="' + (num(r.fee) ? manwon(r.fee) : "") + '"></div></div>';
-        ["#genDay", "#genMan"].forEach(function (s) {
-          var el = $(s); if (el) el.oninput = function () { setGenOut(); };
-        });
-      } else extra.innerHTML = "";
+      var needExtra = (S.gen.type === "contract" || S.gen.type === "unpaid2");
+      var key = needExtra ? S.gen.type + "|" + S.gen.room : "";
+      if (needExtra) {
+        if (extra.dataset.for !== key) {
+          var r = roomById(S.gen.room) || {};
+          extra.innerHTML = '<div class="row2" style="margin-top:10px"><div class="field"><label>납부일</label><input id="genDay" inputmode="numeric" value="' + (num(r.dueDay) || "") + '"></div>' +
+            '<div class="field"><label>금액 (만원)</label><input id="genMan" inputmode="numeric" value="' + (num(r.fee) ? manwon(r.fee) : "") + '"></div></div>';
+          extra.dataset.for = key;
+          ["#genDay", "#genMan"].forEach(function (s) {
+            var el = $(s); if (el) el.oninput = function () { setGenOut(); };
+          });
+        }
+      } else if (extra.innerHTML) {
+        extra.innerHTML = "";
+        extra.dataset.for = "";
+      }
     }
+
+    var panel = $("#genPanel");
+    Array.prototype.forEach.call(box.querySelectorAll(".gt-wrap"), function (w) {
+      var on = w.getAttribute("data-wrap") === S.gen.type;
+      w.classList.toggle("on", on);
+      var btn = w.querySelector(".gt");
+      if (btn) { btn.classList.toggle("on", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); }
+      if (on && panel) {
+        var slot = w.querySelector(".gt-slot");
+        if (slot && panel.parentNode !== slot) slot.appendChild(panel);
+        panel.classList.remove("hide");
+      }
+    });
     setGenOut();
   }
   function genText() {
@@ -1766,7 +1821,11 @@ footer.ft .sp{flex:1}
     if (t === "contract") {
       var day = $("#genDay") ? num($("#genDay").value) : 0;
       var man = $("#genMan") ? num($("#genMan").value) : 0;
-      return (S.data.templates.contract || "").replace(/\{납부일\}/g, day || "○○").replace(/\{금액\}/g, man || "○○");
+      return String(S.data.templates.contract || "")
+        .replace(/\{납부일\}/g, day || "○○")
+        .replace(/\{금액\}/g, man || "○○")
+        .replace(/\{방\}/g, id + "실")
+        .replace(/\{치수\}/g, metaOf(id).dims || "규격 문의");
     }
     if (t === "unpaid2") {
       var day2 = $("#genDay") ? num($("#genDay").value) : 0;
@@ -2144,7 +2203,15 @@ footer.ft .sp{flex:1}
     }
 
     var gt = closest("[data-gen]");
-    if (gt) { S.gen.type = gt.getAttribute("data-gen"); renderGen(); }
+    if (gt) {
+      var prevType = S.gen.type;
+      S.gen.type = gt.getAttribute("data-gen");
+      renderGen();
+      var pnl = $("#genPanel");
+      if (pnl && prevType !== S.gen.type) {
+        setTimeout(function () { try { pnl.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }, 40);
+      }
+    }
 
     var wc = closest("[data-wcopy],[data-wedit],[data-wdel]");
     if (wc) {
