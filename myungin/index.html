@@ -286,6 +286,38 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 }
 .map-cta button:hover{border-color:var(--gold);color:var(--forest-2)}
 .map-hint{margin:9px 0 0;font-size:11px;color:var(--gray);letter-spacing:.02em;line-height:1.5}
+/* 오시는 길 약도 */
+.visit-map{margin:0 0 28px}
+.map-shot{
+  display:block;width:100%;padding:0;border:1px solid var(--line);background:#f8f1e3;
+  border-radius:0;overflow:hidden;line-height:0;cursor:zoom-in;position:relative
+}
+.map-shot img{display:block;width:100%;height:auto}
+.map-shot:hover{border-color:var(--gold-2)}
+.map-shot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.visit-map figcaption{
+  margin:12px 0 0;font-size:12px;color:var(--sub);letter-spacing:.02em;line-height:1.75
+}
+.visit-map figcaption b{color:var(--ink-2);font-weight:600}
+/* 약도 확대 */
+#mapZoom{position:fixed;inset:0;background:rgba(8,13,10,.96);z-index:320;display:flex;flex-direction:column;touch-action:auto}
+#mapZoom .mz-bar{
+  flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px;
+  color:#efe7d6;font-family:var(--serif);font-size:12px;letter-spacing:.1em
+}
+#mapZoom .x2{
+  width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+  background:transparent;color:#fff;font-size:16px;line-height:1;padding:0
+}
+#mapZoom .mz-body{flex:1 1 auto;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:0 12px}
+#mapZoom .mz-body img{display:block;width:100%;max-width:1500px;height:auto;background:#fbf8f1}
+#mapZoom .mz-foot{flex:0 0 auto;padding:10px 16px 16px;text-align:center;font-size:11.5px;color:rgba(244,239,227,.78);letter-spacing:.02em;line-height:1.6}
+#mapZoom .mz-foot a{color:var(--gold-2);text-decoration:underline}
+@media(max-width:560px){
+  #mapZoom .mz-body{justify-content:flex-start}
+  #mapZoom .mz-body img{width:820px;max-width:none}
+  #mapZoom .mz-foot{padding:8px 14px 14px}
+}
 .muted{color:var(--sub);font-size:13.5px}
 .list{margin:14px 0 0;padding:0;list-style:none}
 .list li{position:relative;padding-left:16px;margin:9px 0;font-size:13.5px;color:var(--ink-2);line-height:1.65}
@@ -683,6 +715,12 @@ footer.ft .sp{flex:1}
         <p class="eyebrow"><span class="n">04</span>Location</p>
         <h2>찾아오시는 길</h2>
       </div>
+      <figure class="visit-map">
+        <button type="button" class="map-shot" data-map aria-label="오시는 길 약도 크게 보기">
+          <img src="assets/map-guide.webp" width="1824" height="1376" alt="명인국악연습실 오시는 길 약도 — 국립국악고등학교에서 논현로8길을 따라 개포119안전센터를 지나 논현로8길 7 건물 3층" loading="lazy">
+        </button>
+        <figcaption>국립국악고등학교에서 <b>논현로8길</b>을 따라 오시면 개포119안전센터와 닭한마리를 지나 오른쪽 <b>명인 국악연습실 3층</b>입니다. 약도를 누르면 크게 볼 수 있습니다.</figcaption>
+      </figure>
       <div class="visit">
         <div class="card addr-card">
           <div class="addr">서울 강남구 논현로 8길 7, 3층</div>
@@ -1205,6 +1243,31 @@ footer.ft .sp{flex:1}
       var dx = t.clientX - sx, dy = t.clientY - sy;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) show(idx + (dx < 0 ? 1 : -1));
     }, { passive: true });
+  }
+
+  function openMapZoom() {
+    if (document.getElementById("mapZoom")) return;
+    var box = document.createElement("div");
+    box.id = "mapZoom";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "오시는 길 약도");
+    box.innerHTML = '<div class="mz-bar"><span>오시는 길 약도</span><span class="sp"></span>' +
+      '<button class="x2" aria-label="닫기">✕</button></div>' +
+      '<div class="mz-body"><img src="assets/map-guide.webp" width="1824" height="1376" alt="명인국악연습실 오시는 길 약도"></div>' +
+      '<div class="mz-foot">두 손가락으로 확대하거나 화면을 옮겨 볼 수 있습니다. <a href="assets/map-guide.webp" target="_blank" rel="noopener">원본 크게 보기</a></div>';
+    document.body.appendChild(box);
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function close() {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      box.remove();
+    }
+    function onKey(e) { if (e.key === "Escape") close(); }
+    box.querySelector(".x2").onclick = close;
+    box.onclick = function (e) { if (e.target === box) close(); };
+    document.addEventListener("keydown", onKey);
   }
 
   /* ================= 관리자 공통 ================= */
@@ -2019,6 +2082,7 @@ footer.ft .sp{flex:1}
 
     var ph = closest(".ph[data-caption]");
     if (ph) { openLight(ph); }
+    if (closest("[data-map]")) { openMapZoom(); }
     var goto = closest("[data-goto]");
     if (goto) {
       var sec = document.getElementById(goto.getAttribute("data-goto"));
