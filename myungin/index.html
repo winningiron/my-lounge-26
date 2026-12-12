@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>명인국악연습실 · 개포동 국악 연습실</title>
-<meta name="description" content="서울 강남구 논현로 8길 7 3층, 개포동·포이동. 지상 3층 9개의 개별 연습실. 방문·이용 문의 0507-1394-4444.">
+<meta name="description" content="서울 강남구 논현로 8길 7 3층, 개포동·포이동. 지상 3층 9개의 넓은 연습실. 방문·이용 문의 0507-1394-4444.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="명인국악연습실">
-<meta property="og:description" content="개포동·포이동, 서울 강남구 논현로 8길 7 3층 · 지상 3층 9개의 개별 연습실">
+<meta property="og:description" content="개포동·포이동, 서울 강남구 논현로 8길 7 3층 · 지상 3층 9개의 넓은 연습실">
 <meta property="og:image" content="https://my-lounge-26.pages.dev/myungin/assets/logo.png">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="assets/logo.png">
@@ -168,19 +168,43 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 /* 01 시설 */
 .grid{display:grid;gap:12px}
 .feat-grid{
-  border-top:1px solid var(--line);border-left:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(4,1fr);gap:0
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border:0
 }
 #publicView .feat-grid .card{
-  background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-  border-radius:0;box-shadow:none;padding:28px 24px
+  position:relative;overflow:hidden;background:var(--card);
+  border:1px solid var(--line);border-radius:15px;
+  box-shadow:0 1px 2px rgba(22,48,36,.03),0 10px 26px rgba(22,48,36,.055);
+  padding:22px 22px 24px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease
+}
+#publicView .feat-grid .card:before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--gold) 0%,var(--gold-2) 42%,rgba(201,180,138,0) 100%);
+  opacity:.6;transition:opacity .22s ease
+}
+#publicView .feat-grid .card:hover{
+  transform:translateY(-3px);border-color:var(--line-2);
+  box-shadow:0 2px 5px rgba(22,48,36,.05),0 20px 38px rgba(22,48,36,.1)
+}
+#publicView .feat-grid .card:hover:before{opacity:1}
+.feat-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.feat-badge{
+  width:50px;height:50px;border-radius:14px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;color:var(--brand);
+  background:linear-gradient(155deg,#fcf9f2 0%,#f1e8d7 100%);
+  border:1px solid var(--line-2);
+  box-shadow:inset 0 1px 0 #fff,0 3px 9px rgba(166,137,91,.16)
+}
+.feat-badge svg{width:25px;height:25px;display:block}
+.feat-num{
+  font-family:var(--latin);font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--gold);padding-top:5px
 }
 .feat .ico{display:none}
 .feat h3{
-  font-family:var(--serif);font-size:16.5px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em;color:var(--ink);line-height:1.4
+  font-family:var(--serif);font-size:18px;font-weight:600;margin:17px 0 7px;
+  letter-spacing:-.01em;color:var(--forest);line-height:1.36
 }
-.feat h3:before{content:"";display:block;width:18px;height:1px;background:var(--gold-2);margin-bottom:14px}
-.feat p{margin:0;font-size:13px;color:var(--sub);line-height:1.66}
+.feat h3:before{display:none}
+.feat p{margin:0;font-size:14px;font-weight:400;color:#4b564e;line-height:1.72;letter-spacing:.004em}
 
 /* 02 도면 */
 #publicView .plan-wrap{
@@ -245,6 +269,36 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
   color:#fdfaf1;font-family:var(--serif);font-size:12px;font-weight:400;letter-spacing:.06em;
   text-shadow:0 1px 6px rgba(0,0,0,.35)
 }
+/* 오시는 길 약도 */
+.route{
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;
+  margin:0 0 30px
+}
+.route-txt .eyebrow{margin:0 0 12px}
+.route-lead{
+  font-family:var(--serif);font-size:clamp(16.5px,1.65vw,20px);color:var(--ink-2);
+  line-height:1.72;letter-spacing:-.01em;margin:0
+}
+.route-lead b{font-weight:600;color:var(--forest)}
+.route-note{
+  margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--sub);letter-spacing:.03em;line-height:1.7
+}
+.way-map{
+  position:relative;display:block;width:100%;margin:0;padding:0;
+  border:1px solid var(--line-2);border-radius:12px;overflow:hidden;
+  background:#f7f1e3;cursor:zoom-in;
+  box-shadow:0 2px 4px rgba(22,48,36,.04),0 12px 28px rgba(22,48,36,.09)
+}
+.way-map img{width:100%;height:auto;display:block;transition:transform .6s ease}
+.way-map:hover img{transform:scale(1.02)}
+.way-map:after{display:none}
+.ph.map-ph:after{display:none}
+.ph.map-ph span{
+  right:auto;left:10px;bottom:10px;padding:3px 9px;border-radius:999px;
+  background:rgba(255,253,248,.9);color:#3d4a40;font-size:11px;text-shadow:none;
+  box-shadow:0 1px 3px rgba(22,48,36,.12)
+}
 #lightbox{position:fixed;inset:0;background:rgba(8,13,10,.97);z-index:300;display:flex;align-items:center;justify-content:center;padding:56px 18px 24px;flex-direction:column;gap:12px;touch-action:pan-y}
 #lightbox img{
   max-width:100%;max-height:74vh;border-radius:0;box-shadow:0 20px 60px rgba(0,0,0,.5);
@@ -286,38 +340,6 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 }
 .map-cta button:hover{border-color:var(--gold);color:var(--forest-2)}
 .map-hint{margin:9px 0 0;font-size:11px;color:var(--gray);letter-spacing:.02em;line-height:1.5}
-/* 오시는 길 약도 */
-.visit-map{margin:0 0 28px}
-.map-shot{
-  display:block;width:100%;padding:0;border:1px solid var(--line);background:#f8f1e3;
-  border-radius:0;overflow:hidden;line-height:0;cursor:zoom-in;position:relative
-}
-.map-shot img{display:block;width:100%;height:auto}
-.map-shot:hover{border-color:var(--gold-2)}
-.map-shot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.visit-map figcaption{
-  margin:12px 0 0;font-size:12px;color:var(--sub);letter-spacing:.02em;line-height:1.75
-}
-.visit-map figcaption b{color:var(--ink-2);font-weight:600}
-/* 약도 확대 */
-#mapZoom{position:fixed;inset:0;background:rgba(8,13,10,.96);z-index:320;display:flex;flex-direction:column;touch-action:auto}
-#mapZoom .mz-bar{
-  flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px;
-  color:#efe7d6;font-family:var(--serif);font-size:12px;letter-spacing:.1em
-}
-#mapZoom .x2{
-  width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
-  background:transparent;color:#fff;font-size:16px;line-height:1;padding:0
-}
-#mapZoom .mz-body{flex:1 1 auto;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:0 12px}
-#mapZoom .mz-body img{display:block;width:100%;max-width:1500px;height:auto;background:#fbf8f1}
-#mapZoom .mz-foot{flex:0 0 auto;padding:10px 16px 16px;text-align:center;font-size:11.5px;color:rgba(244,239,227,.78);letter-spacing:.02em;line-height:1.6}
-#mapZoom .mz-foot a{color:var(--gold-2);text-decoration:underline}
-@media(max-width:560px){
-  #mapZoom .mz-body{justify-content:flex-start}
-  #mapZoom .mz-body img{width:820px;max-width:none}
-  #mapZoom .mz-foot{padding:8px 14px 14px}
-}
 .muted{color:var(--sub);font-size:13.5px}
 .list{margin:14px 0 0;padding:0;list-style:none}
 .list li{position:relative;padding-left:16px;margin:9px 0;font-size:13.5px;color:var(--ink-2);line-height:1.65}
@@ -373,6 +395,24 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .cc-row em{font-style:normal;font-size:11px;letter-spacing:.1em;color:var(--gold-2)}
 .cc-row:hover b{color:#fff}
 .cc-row:hover em{color:#f4efe3}
+/* 카카오톡 1:1 오픈채팅 바로 연결 */
+.cc-rows-kakao{border-top:0;margin-top:26px}
+.cc-row.cc-kakao{
+  align-items:center;padding:13px 13px;margin:2px -13px 0;border-radius:9px;border-bottom:0;
+  background:rgba(244,239,227,.05);box-shadow:inset 0 0 0 1px rgba(244,239,227,.15);
+  text-decoration:none;-webkit-tap-highlight-color:transparent;
+  transition:background .2s ease,box-shadow .2s ease
+}
+.cc-row.cc-kakao b small{
+  display:block;margin-top:3px;font-size:11px;font-weight:400;letter-spacing:.05em;
+  color:rgba(244,239,227,.55)
+}
+.cc-row.cc-kakao em{display:inline-flex;align-items:center;gap:5px;transition:transform .2s ease,color .2s ease}
+.cc-row.cc-kakao em i{font-style:normal;font-size:13px;line-height:1}
+.cc-row.cc-kakao:hover{background:rgba(244,239,227,.1);box-shadow:inset 0 0 0 1px rgba(201,180,138,.5)}
+.cc-row.cc-kakao:hover em{color:#f7f3e9;transform:translateX(3px)}
+.cc-row.cc-kakao:active{background:rgba(244,239,227,.15)}
+.cc-row.cc-kakao:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;background:rgba(244,239,227,.1)}
 .cc-note{margin:auto 0 0;padding-top:24px;font-size:12.5px;line-height:1.8;color:rgba(244,239,227,.64)}
 
 /* 푸터 */
@@ -555,6 +595,8 @@ footer.ft .sp{flex:1}
   .gate-logo{margin-top:18px}
   .gate-logo img{width:min(84vw,360px)}
   .visit{grid-template-columns:1fr}
+  .route{grid-template-columns:1fr;gap:20px;margin-bottom:24px}
+  .route-lead{font-size:16px}
   .blk{padding:52px 0;margin-top:52px}
   .statement{padding:56px 0 0}
   .gallery{columns:2;column-gap:12px}
@@ -592,6 +634,9 @@ footer.ft .sp{flex:1}
   .gallery{column-gap:8px}
   .ph{margin-bottom:8px}
   .ph span{font-size:11px;left:11px;bottom:10px}
+  .feat-grid{grid-template-columns:1fr;gap:12px}
+  #publicView .feat-grid .card{padding:20px 20px 22px}
+  .feat h3{font-size:17px}
   .gate-logo img{width:min(88vw,320px)}
   .cc-telrow{gap:10px;margin-top:12px}
   .cc-call{width:100%;padding:14px 18px;font-size:15.5px}
@@ -631,9 +676,8 @@ footer.ft .sp{flex:1}
     <div class="wrap">
       <div class="gate">
         <h1 class="sr-only">명인국악연습실</h1>
-        <p class="eyebrow"><span>개포동 · 포이동</span></p>
         <div class="gate-logo"><img class="logo" src="assets/logo.png" width="600" height="600" alt="명인국악연습실"></div>
-        <p class="lead">지상 3층, 9개의 개별 연습실</p>
+        <p class="lead">지상 3층, 9개의 넓은 연습실</p>
         <p class="where">서울 강남구 논현로 8길 7, 3층</p>
         <div class="actions">
           <button class="btn" id="btnNaverMap">네이버 지도</button>
@@ -641,7 +685,7 @@ footer.ft .sp{flex:1}
           <button class="btn ghost" data-goto="secVisit">방문 안내</button>
         </div>
         <ul class="facts">
-          <li><b>9</b>개의 개별 연습실</li>
+          <li><b>9</b>개의 넓은 연습실</li>
           <li>지상 <b>3</b>층</li>
           <li>방마다 <b>대형 거울</b></li>
           <li>월 단위 이용</li>
@@ -705,6 +749,7 @@ footer.ft .sp{flex:1}
         <button class="ph" data-caption="복도와 연습실 입구"><img src="assets/photos/hall_rail.webp" width="2000" height="1333" alt="복도와 연습실 입구" loading="lazy"><span>복도와 연습실 입구</span></button>
         <button class="ph" data-caption="도어락 · 개인방 출입"><img src="assets/photos/doorlock.webp" width="2000" height="1429" alt="도어락 · 개인방 출입" loading="lazy"><span>도어락 · 개인방 출입</span></button>
         <button class="ph" data-caption="복도 끝"><img src="assets/photos/hall_rail_rev.webp" width="2000" height="1333" alt="복도 끝" loading="lazy"><span>복도 끝</span></button>
+        <button class="ph map-ph" data-caption="오시는 길 약도"><img src="assets/way-map.jpg" width="1824" height="1376" alt="명인국악연습실 오시는 길 약도" loading="lazy"><span>오시는 길 약도</span></button>
       </div>
     </div>
   </section>
@@ -715,12 +760,16 @@ footer.ft .sp{flex:1}
         <p class="eyebrow"><span class="n">04</span>Location</p>
         <h2>찾아오시는 길</h2>
       </div>
-      <figure class="visit-map">
-        <button type="button" class="map-shot" data-map aria-label="오시는 길 약도 크게 보기">
-          <img src="assets/map-guide.webp" width="1824" height="1376" alt="명인국악연습실 오시는 길 약도 — 국립국악고등학교에서 논현로8길을 따라 개포119안전센터를 지나 논현로8길 7 건물 3층" loading="lazy">
+      <div class="route">
+        <div class="route-txt">
+          <p class="eyebrow"><span>Way</span></p>
+          <p class="route-lead">국립국악고등학교에서 <b>논현로8길</b>로 들어와 개포119안전센터·닭한마리 앞을 지나면, 3층 건물이 나옵니다.</p>
+          <p class="route-note">약도를 누르면 크게 볼 수 있습니다. 지도 앱에서 <b>명인국악연습실</b>을 검색하셔도 됩니다.</p>
+        </div>
+        <button type="button" class="way-map ph" data-caption="오시는 길 약도">
+          <img src="assets/way-map.jpg" width="1824" height="1376" alt="명인국악연습실 오시는 길 약도 — 국립국악고등학교에서 논현로8길을 따라 3층 건물" loading="lazy">
         </button>
-        <figcaption>국립국악고등학교에서 <b>논현로8길</b>을 따라 오시면 개포119안전센터와 닭한마리를 지나 오른쪽 <b>명인 국악연습실 3층</b>입니다. 약도를 누르면 크게 볼 수 있습니다.</figcaption>
-      </figure>
+      </div>
       <div class="visit">
         <div class="card addr-card">
           <div class="addr">서울 강남구 논현로 8길 7, 3층</div>
@@ -746,13 +795,12 @@ footer.ft .sp{flex:1}
             <a class="cc-tel" href="tel:050713944444">0507-1394-4444</a>
             <a class="cc-call" href="tel:050713944444"><span class="ic">📞</span> 전화하기</a>
           </div>
-          <div class="cc-rows">
-            <button type="button" class="cc-row" data-copy="teakwonz">
-              <span>카카오톡</span><b>teakwonz</b><em>아이디 복사</em>
-            </button>
-            <button type="button" class="cc-row" data-goto="secPhotos">
-              <span>사진</span><b>연습실 사진 모음</b><em>보기</em>
-            </button>
+          <div class="cc-rows cc-rows-kakao">
+            <a class="cc-row cc-kakao" href="https://open.kakao.com/o/srojb50i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 1:1 오픈채팅으로 문의하기 (새 창)">
+              <span>카카오톡</span>
+              <b>1:1 오픈채팅 문의<small>명인국악연습실</small></b>
+              <em>바로 연결 <i>→</i></em>
+            </a>
           </div>
           <p class="cc-note">방문 전 전화나 카카오톡으로 시간을 알려 주세요.<br>방문 안내는 현장에서도 확인하실 수 있습니다.</p>
         </div>
@@ -962,15 +1010,27 @@ footer.ft .sp{flex:1}
   };
 
   var FEATURES = [
-    { i: "🚪", h: "9개의 개별 연습실", p: "부스형이 아니라 방 하나하나가 독립된 공간입니다." },
-    { i: "🪞", h: "대형 거울", p: "방마다 대형 거울이 있어 자세와 손 모양을 바로 확인할 수 있습니다." },
-    { i: "🔇", h: "전 벽면 흡음 시공", p: "벽면 전체를 흡음 패널로 마감해 정갈하게 마무리했습니다." },
-    { i: "❄️", h: "개별 냉난방", p: "방마다 에어컨과 바닥난방이 따로 설치되어 있습니다." },
-    { i: "💧", h: "얼음정수기", p: "공용 공간에 얼음정수기가 준비되어 있습니다." },
-    { i: "🖥️", h: "공용 PC · 프린터", p: "악보 확인과 출력을 할 수 있습니다." },
-    { i: "🚻", h: "전용 화장실", p: "연습실 전용 화장실을 주 3회 청소합니다." },
-    { i: "📶", h: "5G Wi-Fi", p: "연습실 전용 Wi-Fi를 사용할 수 있습니다." }
+    { n: "01", s: "door", h: "9개의 넓은 연습실", p: "부스형이 아니라 방 하나하나가 독립된 공간입니다." },
+    { n: "02", s: "mirror", h: "대형 거울", p: "방마다 대형 거울이 있어 자세와 손 모양을 바로 확인할 수 있습니다." },
+    { n: "03", s: "panel", h: "전 벽면 흡음 시공", p: "벽면 전체를 흡음 패널로 마감해 정갈하게 마무리했습니다." },
+    { n: "04", s: "air", h: "개별 냉난방", p: "방마다 에어컨과 바닥난방이 따로 설치되어 있습니다." },
+    { n: "05", s: "drop", h: "얼음정수기", p: "공용 공간에 얼음정수기가 준비되어 있습니다." },
+    { n: "06", s: "print", h: "공용 PC · 프린터", p: "악보 확인과 출력을 할 수 있습니다." },
+    { n: "07", s: "wc", h: "전용 화장실", p: "연습실 전용 화장실을 주 3회 청소합니다." },
+    { n: "08", s: "wifi", h: "5G Wi-Fi", p: "연습실 전용 Wi-Fi를 사용할 수 있습니다." }
   ];
+
+  /* 시설 아이콘 — 골드/다크그린 톤의 라인 SVG */
+  var FICON = {
+    door: '<path d="M4.8 21V7.6a5.2 5.2 0 0 1 5.2-5.2h4a5.2 5.2 0 0 1 5.2 5.2V21"/><path d="M3.2 21h17.6"/><circle cx="15.6" cy="13.2" r="1.15" fill="currentColor" stroke="none"/>',
+    mirror: '<ellipse cx="12" cy="9.6" rx="5" ry="6.6"/><path d="M10 6.2l3 5.2"/><path d="M12 16.2v2.6M9.4 21h5.2"/>',
+    panel: '<path d="M19.4 4.4v15.2"/><path d="M15 7.8a6 6 0 0 1 0 8.4"/><path d="M11.4 5.4a10.4 10.4 0 0 1 0 13.2"/><path d="M6.8 8.6a6.4 6.4 0 0 1 0 6.8"/>',
+    air: '<rect x="3" y="4.8" width="18" height="6.8" rx="2"/><path d="M6.6 8.2h10.8"/><path d="M8.4 15.2v2.6M12 15.2v3.6M15.6 15.2v2.6"/>',
+    drop: '<path d="M12 3.2c0 0-5.4 6.2-5.4 9.4a5.4 5.4 0 0 0 10.8 0c0-3.2-5.4-9.4-5.4-9.4z"/><path d="M9.9 13.6a2.4 2.4 0 0 0 2 2.2"/>',
+    print: '<path d="M7.2 8V3.8h9.6V8"/><rect x="3.4" y="8" width="17.2" height="7.4" rx="1.8"/><path d="M7.2 15.4h9.6v4.8H7.2z"/><path d="M17.6 11h.01"/>',
+    wc: '<rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.2"/><text x="12" y="15.3" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="700" letter-spacing=".3" fill="currentColor" stroke="none">WC</text>',
+    wifi: '<path d="M3.8 9.4a12.2 12.2 0 0 1 16.4 0"/><path d="M7 12.9a7.7 7.7 0 0 1 10 0"/><path d="M10.1 16.3a3.6 3.6 0 0 1 3.8 0"/><circle cx="12" cy="19.4" r=".95" fill="currentColor" stroke="none"/>'
+  };
 
   var PROMOS = [
     { ic: "📝", t: "네이버 블로그 · gugakmyungin", s: "blog.naver.com/gugakmyungin", u: "https://blog.naver.com/gugakmyungin" },
@@ -1158,7 +1218,11 @@ footer.ft .sp{flex:1}
   function renderPublic() {
     var fg = $("#featGrid");
     if (fg) fg.innerHTML = FEATURES.map(function (f) {
-      return '<div class="card feat"><div class="ico">' + f.i + "</div><h3>" + esc(f.h) + "</h3><p>" + esc(f.p) + "</p></div>";
+      var ic = FICON[f.s] || "";
+      return '<div class="card feat"><div class="feat-top"><span class="feat-badge" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg>' +
+        '</span><span class="feat-num">' + f.n + '</span></div>' +
+        '<h3>' + esc(f.h) + '</h3><p>' + esc(f.p) + '</p></div>';
     }).join("");
 
     var pins = $("#planPins");
@@ -1243,31 +1307,6 @@ footer.ft .sp{flex:1}
       var dx = t.clientX - sx, dy = t.clientY - sy;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) show(idx + (dx < 0 ? 1 : -1));
     }, { passive: true });
-  }
-
-  function openMapZoom() {
-    if (document.getElementById("mapZoom")) return;
-    var box = document.createElement("div");
-    box.id = "mapZoom";
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-modal", "true");
-    box.setAttribute("aria-label", "오시는 길 약도");
-    box.innerHTML = '<div class="mz-bar"><span>오시는 길 약도</span><span class="sp"></span>' +
-      '<button class="x2" aria-label="닫기">✕</button></div>' +
-      '<div class="mz-body"><img src="assets/map-guide.webp" width="1824" height="1376" alt="명인국악연습실 오시는 길 약도"></div>' +
-      '<div class="mz-foot">두 손가락으로 확대하거나 화면을 옮겨 볼 수 있습니다. <a href="assets/map-guide.webp" target="_blank" rel="noopener">원본 크게 보기</a></div>';
-    document.body.appendChild(box);
-    var prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    function close() {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-      box.remove();
-    }
-    function onKey(e) { if (e.key === "Escape") close(); }
-    box.querySelector(".x2").onclick = close;
-    box.onclick = function (e) { if (e.target === box) close(); };
-    document.addEventListener("keydown", onKey);
   }
 
   /* ================= 관리자 공통 ================= */
@@ -2082,7 +2121,6 @@ footer.ft .sp{flex:1}
 
     var ph = closest(".ph[data-caption]");
     if (ph) { openLight(ph); }
-    if (closest("[data-map]")) { openMapZoom(); }
     var goto = closest("[data-goto]");
     if (goto) {
       var sec = document.getElementById(goto.getAttribute("data-goto"));
