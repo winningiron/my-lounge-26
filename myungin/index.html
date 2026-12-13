@@ -1744,6 +1744,7 @@ footer.ft .sp{flex:1}
     var out = [];
     (S.data.rooms || []).forEach(function (r) {
       if (!occActive(r, d)) return;
+      if (statusOf(r, d) === "vacant") return;   /* 공실로 표시한 방은 제외 */
       if (isPaid(r, d)) return;
       var di = dueInfo(r, d);
       if (di.dday > 0) return;      /* 아직 이번 달 입금일 전 */
