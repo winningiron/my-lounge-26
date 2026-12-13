@@ -1419,6 +1419,7 @@ footer.ft .sp{flex:1}
   /* 핀 위에 아주 작게 — 실제 사용자 이름(없으면 계약자, 공실은 미표기) */
   function pinName(r) {
     if (!occActive(r)) return "";
+    if (statusOf(r) === "vacant") return "";
     return String(r.userName || "").trim() || String(r.teacherName || "").trim();
   }
   function paintPinLabels() {
