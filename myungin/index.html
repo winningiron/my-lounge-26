@@ -458,7 +458,46 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 }
 .plan-wrap{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--sh)}
 .plan-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12.5px;color:var(--sub)}
-.plan-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.plan-legend i{display:inline-block;width:12px;height:10px;border-radius:2.5px;margin-right:5px;vertical-align:middle}
+
+/* ===== 관리자 도면 — 방을 덮어 채우는 사각 카드 ===== */
+#tab-rooms .plan-wrap{--tu:10.68px}
+.plan-tiles{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plan-tiles .tile{
+  cursor:pointer;stroke-width:2.4;vector-effect:non-scaling-stroke;
+  transition:filter .14s
+}
+.plan-tiles .tile:hover{filter:brightness(1.07) saturate(1.05)}
+.plan-tiles .tile.st-occ{fill:#2f6b4f;stroke:#1f4a37}
+.plan-tiles .tile.st-paid{fill:#dcecdf;stroke:#83b596}
+.plan-tiles .tile.st-soon{fill:#b4761a;stroke:#8a5a09}
+.plan-tiles .tile.st-late{fill:#7d2e5f;stroke:#5c1f45}
+.plan-tiles .tile.st-vacant{fill:#dc2626;stroke:#991b1b}
+.plan-tiles .tile.st-leaving{fill:#fdeaea;stroke:#dc2626;stroke-dasharray:6 4}
+.plan-tiles .tile.st-mi{fill:#1d5f8b;stroke:#123c58}
+.plan-tile-labels{position:absolute;inset:0;pointer-events:none}
+.tl{
+  position:absolute;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;line-height:1.12;letter-spacing:-.01em
+}
+.tl-id{font-weight:900;font-size:clamp(7px,calc(var(--tu) * 1.45),15px);opacity:.94;letter-spacing:.02em}
+.tl-nm{font-weight:900;font-size:clamp(8px,calc(var(--tu) * 1.8),19px);white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.tl-mi{
+  font-weight:800;font-size:clamp(6.5px,calc(var(--tu) * 1.3),13px);opacity:.96;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  margin-top:.18em;padding:.05em .34em;border-radius:99px
+}
+.tl.st-occ,.tl.st-soon,.tl.st-late,.tl.st-vacant,.tl.st-mi{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.tl.st-paid{color:#14432e}
+.tl.st-leaving{color:#8a1c15}
+.tl.st-occ .tl-mi,.tl.st-soon .tl-mi,.tl.st-late .tl-mi,.tl.st-vacant .tl-mi,.tl.st-mi .tl-mi{background:rgba(255,255,255,.2)}
+.tl.st-paid .tl-mi{background:rgba(29,90,60,.13)}
+.tl.st-leaving .tl-mi{background:rgba(220,38,38,.13)}
+@media(max-width:760px){
+  #tab-rooms .plan-wrap{margin-left:-20px;margin-right:-20px;border-left:0;border-right:0;border-radius:0}
+  .tl-mi{padding:0 .2em}
+}
 .linkout{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin-top:8px}
 .linkout .ic{width:30px;height:30px;border-radius:9px;background:var(--brand-s);display:flex;align-items:center;justify-content:center;font-size:15px}
 .linkout .t{flex:1;min-width:0}
@@ -1167,6 +1206,21 @@ footer.ft .sp{flex:1}
     "B.1": [47.5, 47.0], "C.2": [69.1, 53.8], "C.1": [63.1, 70.0]
   };
 
+  /* 관리자 도면 — 방을 덮어 채우는 사각 카드의 실제 방 영역
+     (도면 1600×893 좌표, 방 안쪽 네 귀퉁이를 시계방향으로) */
+  var PLAN_W = 1600, PLAN_H = 893;
+  var ROOM_QUADS = {
+    "A.1": [[474, 276], [642, 329], [553, 429], [388, 375]],
+    "A.2": [[579, 155], [743, 206], [649, 321], [483, 267]],
+    "B.1": [[751, 369], [938, 429], [846, 557], [655, 493]],
+    "B.2": [[857, 234], [1037, 290], [945, 420], [758, 359]],
+    "C.1": [[995, 558], [1237, 639], [1149, 784], [899, 698]],
+    "C.2": [[1081, 429], [1320, 504], [1244, 629], [1001, 548]],
+    "S.1": [[700, 20], [940, 90], [846, 215], [606, 145]],
+    "S.2": [[958, 105], [1229, 185], [1130, 310], [863, 226]],
+    "S.3": [[1241, 190], [1471, 258], [1377, 412], [1126, 345]]
+  };
+
   var FEATURES = [
     { n: "01", s: "door", h: "9개의 넓은 연습실", p: "부스형이 아니라 방 하나하나가 독립된 공간입니다." },
     { n: "02", s: "mirror", h: "대형 거울", p: "방마다 대형 거울이 있어 자세와 손 모양을 바로 확인할 수 있습니다." },
@@ -1488,6 +1542,7 @@ footer.ft .sp{flex:1}
       if (el) el.classList.toggle("hide", n !== k);
     });
     if (k === "msg") renderGen();
+    if (k === "rooms") syncPlanUnit();
     if (k === "wait") { renderWait(); renderMoveIns(); }
     if (k === "sms") renderSms();
     if (k === "links") renderContacts();
@@ -1512,53 +1567,78 @@ footer.ft .sp{flex:1}
     return "pin st-" + (st === "occ" ? "occ" : st);
   }
 
-  /* 관리자 도면 핀 색 — 공실은 선명한 빨간색, 미납은 자주색으로 구분 */
-  function adminPinStyle(r) {
-    var p = PINS[r.id] || [50, 50];
+  /* 관리자 도면 — 동그라미 핀 대신 방을 덮어 채우는 사각 카드 */
+  function quadInfo(id) {
+    var q = ROOM_QUADS[id] || [[400, 300], [600, 300], [600, 450], [400, 450]];
+    var minX = q[0][0], maxX = q[0][0], minY = q[0][1], maxY = q[0][1], i;
+    for (i = 1; i < q.length; i++) {
+      if (q[i][0] < minX) minX = q[i][0];
+      if (q[i][0] > maxX) maxX = q[i][0];
+      if (q[i][1] < minY) minY = q[i][1];
+      if (q[i][1] > maxY) maxY = q[i][1];
+    }
+    var A = 0, cx = 0, cy = 0;
+    for (i = 0; i < q.length; i++) {
+      var p = q[i], n = q[(i + 1) % q.length];
+      var cr = p[0] * n[1] - n[0] * p[1];
+      A += cr; cx += (p[0] + n[0]) * cr; cy += (p[1] + n[1]) * cr;
+    }
+    A = A / 2;
+    return { q: q, bbox: [minX, minY, maxX - minX, maxY - minY], c: [cx / (6 * A), cy / (6 * A)] };
+  }
+  /* 네 귀퉁이가 둥근 사각형 path */
+  function quadPath(q, r) {
+    var d = "";
+    for (var i = 0; i < q.length; i++) {
+      var p0 = q[(i + q.length - 1) % q.length], p1 = q[i], p2 = q[(i + 1) % q.length];
+      var l1 = Math.sqrt(Math.pow(p1[0] - p0[0], 2) + Math.pow(p1[1] - p0[1], 2)) || 1;
+      var l2 = Math.sqrt(Math.pow(p2[0] - p1[0], 2) + Math.pow(p2[1] - p1[1], 2)) || 1;
+      var rr = Math.min(r, l1 * 0.4, l2 * 0.4);
+      var ax = p1[0] + (p0[0] - p1[0]) / l1 * rr, ay = p1[1] + (p0[1] - p1[1]) / l1 * rr;
+      var bx = p1[0] + (p2[0] - p1[0]) / l2 * rr, by = p1[1] + (p2[1] - p1[1]) / l2 * rr;
+      d += (i ? "L" : "M") + ax.toFixed(1) + "," + ay.toFixed(1) +
+           "Q" + p1[0] + "," + p1[1] + " " + bx.toFixed(1) + "," + by.toFixed(1);
+    }
+    return d + "Z";
+  }
+  /* 카드 색 — 방 상태(범례 체계 그대로) */
+  function tileKey(r) {
     var st = statusOf(r);
-    var s = "left:" + p[0] + "%;top:" + p[1] + "%";
-    if (st === "late") s += ";background:#7d2e5f;color:#fff;border:1.5px solid #5c1f45";
-    else if (st === "soon") s += ";background:#b4761a;color:#fff;border:1.5px solid #8a5a09";
-    else if (st === "paid") s += ";background:#eaf2ec;color:#1d5a3c;border:1.5px solid #9fc7ae";
-    else if (st === "leaving") s += ";background:#fef2f2;color:#a51f17;border:2px dashed #dc2626";
-    else if (st === "vacant" && nextMoveIn(r.id)) s += ";background:#1d5f8b;color:#fff;border:2px solid #164a6c;box-shadow:0 0 0 4px rgba(29,95,139,.2),0 4px 12px rgba(21,74,108,.32)";
-    else if (st === "vacant") s += ";background:#dc2626;color:#fff;border:2px solid #991b1b;box-shadow:0 0 0 4px rgba(220,38,38,.22),0 4px 12px rgba(185,28,28,.35)";
-    else s += ";background:#2f6b4f;color:#fff;border:1.5px solid #245239";
-    return s;
+    if (st === "vacant" || st === "leaving") return nextMoveIn(r.id) ? "mi" : st;
+    return st;
   }
-  /* 핀 위에 아주 작게 — 실제 사용자 이름(없으면 계약자, 공실은 미표기) */
-  function pinName(r) {
-    if (!occActive(r)) return "";
-    if (statusOf(r) === "vacant") return "";
-    return String(r.userName || "").trim() || String(r.teacherName || "").trim();
+  function tileWho(r) {
+    if (!occActive(r)) return "공실";
+    return String(r.teacherName || "").trim() || String(r.userName || "").trim() || "입실자 미입력";
   }
-  function paintPinLabels() {
-    var pa = $("#planPinsAdmin"); if (!pa) return;
-    $$(".pin-nm, .pin-mi", pa).forEach(function (el) { el.remove(); });
-    (S.data.rooms || []).forEach(function (r) {
-      var nm = pinName(r); if (!nm) return;
-      var p = PINS[r.id] || [50, 50];
-      var sp = document.createElement("span");
-      sp.className = "pin-nm" + (p[1] < 12 ? " below" : "");
-      sp.setAttribute("data-pinname", r.id);
-      sp.style.left = p[0] + "%"; sp.style.top = p[1] + "%";
-      sp.textContent = nm; sp.title = nm;
-      pa.appendChild(sp);
-    });
-    /* 다음 입실자 — 핀 아래에 작게 '1/4 김○○' */
-    (S.data.rooms || []).forEach(function (r) {
-      var mi = nextMoveIn(r.id); if (!mi) return;
-      var p = PINS[r.id] || [50, 50];
-      var sp = document.createElement("span");
-      sp.className = "pin-mi";
-      sp.setAttribute("data-pinmi", r.id);
-      sp.style.left = p[0] + "%";
-      sp.style.top = p[1] + "%";
-      if (p[1] < 12) sp.style.marginTop = "39px";
-      sp.textContent = miDateLabel(mi) + " " + miName(mi);
-      sp.title = miDateLabel(mi) + " " + miName(mi) + " 입실예정";
-      pa.appendChild(sp);
-    });
+  function tileLabelHtml(r) {
+    var info = quadInfo(r.id), mi = nextMoveIn(r.id);
+    /* 입실 예정 줄이 있으면 카드 안쪽으로 조금 올려 바깥으로 삐져나오지 않게 */
+    var ty = info.c[1] - (mi ? info.bbox[3] * 0.06 : 0);
+    var l = (info.c[0] / PLAN_W * 100).toFixed(2), t = (ty / PLAN_H * 100).toFixed(2);
+    var w = (info.bbox[2] * 0.86 / PLAN_W * 100).toFixed(2);
+    return '<div class="tl st-' + tileKey(r) + '" style="left:' + l + '%;top:' + t + '%;width:' + w + '%">' +
+      '<div class="tl-id">' + esc(r.id) + '</div>' +
+      '<div class="tl-nm">' + esc(tileWho(r)) + '</div>' +
+      (mi ? '<div class="tl-mi">' + esc(miDateLabel(mi) + " " + miName(mi)) + '</div>' : "") +
+      '</div>';
+  }
+  function syncPlanUnit() {
+    var w = $("#tab-rooms .plan-wrap"); if (!w) return;
+    var pw = w.clientWidth;
+    if (pw > 40) w.style.setProperty("--tu", (pw / 100) + "px");
+  }
+  function paintPlanTiles() {
+    var pa = $("#planPinsAdmin"); if (!pa || !S.data) return;
+    var rooms = S.data.rooms || [];
+    var paths = rooms.map(function (r) {
+      var info = quadInfo(r.id), label = r.id + " · " + tileWho(r);
+      return '<path class="tile st-' + tileKey(r) + '" data-openroom="' + r.id + '" role="button" tabindex="0"' +
+        ' aria-label="' + esc(label) + '" d="' + quadPath(info.q, 13) + '"><title>' + esc(label) + '</title></path>';
+    }).join("");
+    pa.innerHTML = '<svg class="plan-tiles" viewBox="0 0 1600 893" preserveAspectRatio="none" aria-hidden="false">' + paths + '</svg>' +
+      '<div class="plan-tile-labels">' + rooms.map(tileLabelHtml).join("") + '</div>';
+    syncPlanUnit();
   }
   function roomCardClass(st, hasMi) {
     if (hasMi && st === "vacant") return "rc mi-reserved";
@@ -1569,13 +1649,7 @@ footer.ft .sp{flex:1}
     if (!S.admin) return;
     var sr = $("#statsRow"); if (sr) sr.innerHTML = statsHtml();
 
-    var pa = $("#planPinsAdmin");
-    if (pa) {
-      pa.innerHTML = S.data.rooms.map(function (r) {
-        return '<button class="pin" data-openroom="' + r.id + '" style="' + adminPinStyle(r) + '" aria-label="' + r.id + '">' + r.id + "</button>";
-      }).join("");
-      paintPinLabels();
-    }
+    paintPlanTiles();
 
     var cards = $("#roomCards");
     if (cards) cards.innerHTML = S.data.rooms.map(function (r) {
@@ -2236,15 +2310,7 @@ footer.ft .sp{flex:1}
         } else if (mini && mini.parentNode) { mini.parentNode.removeChild(mini); }
       });
     }
-    var pa = $("#planPinsAdmin");
-    if (pa) {
-      S.data.rooms.forEach(function (r) {
-        var b = pa.querySelector('[data-openroom="' + r.id + '"]');
-        if (!b) return;
-        b.setAttribute("style", adminPinStyle(r));
-      });
-      paintPinLabels();
-    }
+    paintPlanTiles();
     renderMoney(); renderSms(); renderVacancy(); renderDueBar(); renderMoveIns();
   }
 
@@ -3125,6 +3191,11 @@ footer.ft .sp{flex:1}
     if (ca2b) ca2b.onclick = function () { copy($("#smsText").value, "공지 문구를 복사했어요"); };
 
     window.addEventListener("hashchange", tryAdminFromHash);
+    var tuTimer = null;
+    window.addEventListener("resize", function () {
+      if (tuTimer) clearTimeout(tuTimer);
+      tuTimer = setTimeout(function () { tuTimer = null; syncPlanUnit(); }, 120);
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
         var el = e.target;
