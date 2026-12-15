@@ -511,6 +511,46 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .b-paid{background:#e6f1e9;color:#245a3c}
 .b-wait{background:#e8eefa;color:#2b4d75}
 .b-leaving{background:#fdeceb;color:#9b2c22}
+.b-movein{background:#1d5f8b;color:#fff;border:1px solid #164a6c}
+
+/* ===== 입실 예정 (다음 입실자) ===== */
+.rc{display:flex;flex-direction:column}
+.rc.mi-reserved{border:1.5px solid #1d5f8b;background:#f4f9fc;box-shadow:0 4px 16px rgba(29,95,139,.13)}
+.rc.mi-reserved:hover{border-color:#164a6c;box-shadow:0 8px 22px rgba(29,95,139,.2)}
+.rc.mi-reserved .who{color:#164a6c;font-weight:800}
+.rc .mi-line{margin-top:6px;font-size:12px;font-weight:900;color:#1d5f8b;line-height:1.35;word-break:keep-all}
+.rc .mi-mini{margin-top:8px;width:100%;text-align:center;border:1px dashed #9cbdd4;background:#f5fafd;border-radius:9px;padding:6px 8px;font-size:12px;font-weight:800;color:#1d4f74;font-family:inherit;cursor:pointer}
+.rc .mi-mini:hover{border-color:#1d5f8b;background:#eaf4fa}
+.rc .mi-mini.on{border-style:solid;background:#e7f0f7;border-color:#9cbdd4}
+.pin-mi{
+  position:absolute;transform:translate(-50%,0);margin-top:21px;max-width:90px;padding:1px 4px;border-radius:6px;
+  background:#f2f8fc;border:1px solid #8fb4cd;font-size:9.5px;line-height:1.25;font-weight:800;color:#164a6c;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;
+  box-shadow:0 1px 3px rgba(30,80,120,.2);pointer-events:none;z-index:4
+}
+@media(max-width:640px){.pin-mi{font-size:8.5px;margin-top:18px;max-width:66px;padding:0 3px}}
+.vb-group.movein{border-color:#9cbdd4;border-style:solid;background:#f3f9fc}
+.vb-group.movein .vb-k{color:#164a6c}
+.vb-group.movein .vb-num{color:#1d5f8b}
+.vb-chip.movein{background:#fff;border-color:#9cbdd4;color:#164a6c;font-size:16px;box-shadow:0 2px 6px rgba(30,80,120,.08)}
+.vb-chip.movein:hover{border-color:#1d5f8b;background:#f2f8fc}
+.mi-card{border:1.5px solid #b7d3e5;border-left:5px solid #1d5f8b;border-radius:14px;background:#f7fbfd;padding:12px 13px;margin-top:10px}
+.mi-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mi-h b{font-size:16px;letter-spacing:-.01em}
+.mi-who{font-size:14.5px;font-weight:900;color:#16241c;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mi-date{margin-left:auto;font-size:12.5px;font-weight:900;color:#164a6c;background:#fff;border:1px solid #9cbdd4;border-radius:8px;padding:3px 8px;white-space:nowrap}
+.mi-sub{font-size:12.5px;color:#43544b;margin-top:5px;line-height:1.55;word-break:keep-all}
+.mi-sub b{color:#16241c}
+.mi-arrow{color:#164a6c;font-weight:900}
+.mi-warn{margin-top:8px;background:#fdf1dc;border:1px solid #e6c98c;border-radius:10px;padding:7px 9px;font-size:12px;font-weight:800;color:#7a5a10;line-height:1.45}
+.mi-chk{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mi-chk button{border:1px solid #cbd9e2;background:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:800;color:#5a6a74;font-family:inherit;cursor:pointer;white-space:nowrap}
+.mi-chk button.on{background:#e6f4ec;border-color:#8fc3a4;color:#1d5a3c}
+.mi-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.mi-acts .btn,.mi-acts a.lk{border:1px solid #cbd9e2;background:#fff;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:800;color:#164a6c;text-decoration:none;font-family:inherit;cursor:pointer}
+.mi-acts .btn:hover,.mi-acts a.lk:hover{border-color:#1d5f8b}
+.mi-acts .btn.danger{color:#8f2b20;border-color:#f0d9d5}
+.mi-acts .btn.danger:hover{border-color:#c0564b}
 
 /* 공실 · 공실 예정 요약 (크게) */
 .vac-bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;border:0;background:transparent}
@@ -896,7 +936,7 @@ footer.ft .sp{flex:1}
       <button class="tab on" data-tab="rooms">① 도면 · 방 관리</button>
       <button class="tab" data-tab="money">② 수지 현황</button>
       <button class="tab" data-tab="msg">③ 안내문 생성기</button>
-      <button class="tab" data-tab="wait">④ 대기자 · 공실</button>
+      <button class="tab" data-tab="wait">④ 대기자 · 입실예정 · 공실</button>
       <button class="tab" data-tab="sms">⑤ 단체 문자</button>
       <button class="tab" data-tab="links">⑥ 연락처 · 홍보</button>
     </div>
@@ -917,6 +957,7 @@ footer.ft .sp{flex:1}
         <span><i style="background:#7d2e5f"></i>미납</span>
         <span><i style="background:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.2)"></i><b>공실</b></span>
         <span><i style="background:#fef2f2;border:2px dashed #dc2626"></i>공실 예정</span>
+        <span><i style="background:#1d5f8b;box-shadow:0 0 0 3px rgba(29,95,139,.2)"></i><b>입실 예정 있음</b></span>
       </div>
       <div class="roomcards" id="roomCards"></div>
       <p class="hintline">방을 누르면 입실자·연락처·납부 정보를 고칠 수 있습니다. 입력하면 이 브라우저에 자동 저장됩니다(같은 기기에서만). 다른 기기로 옮기려면 위의 <b>JSON 내보내기</b>로 파일을 받아 두세요.</p>
@@ -975,10 +1016,66 @@ footer.ft .sp{flex:1}
 
     <div id="tab-wait" class="hide">
       <div class="card" id="vacCard" style="margin-bottom:12px"></div>
-      <div class="card">
+
+      <div class="card" id="miCard">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="font-weight:900">🕒 입실 예정</div>
+          <b class="mi-date" id="miCount" style="margin-left:0"></b>
+          <span class="muted" style="font-size:12.5px">다음 입실자·입실 전 체크리스트</span>
+          <div class="sp" style="flex:1"></div>
+          <button class="btn sm" id="btnAddMi">+ 입실 예정 추가</button>
+        </div>
+        <div id="miList"></div>
+      </div>
+
+      <div class="card hide" id="miFormCard" style="margin-top:12px;border-color:#9cbdd4">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="font-weight:900" id="miFormTitle">입실 예정 등록</div>
+          <span class="muted" style="font-size:12.5px">저장하면 바로 이 브라우저에 반영됩니다</span>
+        </div>
+        <div class="row2">
+          <div class="field"><label>방</label><select id="miRoom"></select></div>
+          <div class="field"><label>입실 예정일</label><input type="date" id="miDate"></div>
+        </div>
+        <div class="contact-block">
+          <div class="cb-h">🧑‍🏫 계약자 · 선생님 <span class="muted">납부·소통 담당</span></div>
+          <div class="row2">
+            <div class="field" style="margin-top:0"><label>이름</label><input id="miTName" placeholder="예) 김○○"></div>
+            <div class="field" style="margin-top:0"><label>연락처</label><input id="miTPhone" inputmode="tel" placeholder="010-0000-0000"></div>
+          </div>
+        </div>
+        <div class="contact-block">
+          <div class="cb-h">🎻 제자 · 실제 사용자 <span class="muted">연습하는 사람</span></div>
+          <div class="row2">
+            <div class="field" style="margin-top:0"><label>이름</label><input id="miUName" placeholder="예) 이○○"></div>
+            <div class="field" style="margin-top:0"><label>연락처</label><input id="miUPhone" inputmode="tel" placeholder="010-0000-0000"></div>
+          </div>
+        </div>
+        <div class="contact-block">
+          <div class="cb-h">👨‍👩‍👧 학생 · 학부모 연락처 <span class="muted">선택</span></div>
+          <div class="row2">
+            <div class="field" style="margin-top:0"><label>이름</label><input id="miPName" placeholder="선택"></div>
+            <div class="field" style="margin-top:0"><label>연락처</label><input id="miPPhone" inputmode="tel" placeholder="010-0000-0000"></div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>월 금액 (원)</label><input id="miFee" inputmode="numeric"></div>
+          <div class="field"><label>매달 납부일 (1~31)</label><input id="miDue" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label>메모</label><textarea id="miMemo" rows="2" placeholder="예) 1/4 첫 입금 확인함"></textarea></div>
+        <div class="actions" style="margin-top:12px">
+          <button class="btn" id="miSave">저장</button>
+          <button class="btn gray" id="miClose">닫기</button>
+        </div>
+        <p class="hintline">· 월 금액은 그 방의 기본 금액으로 채워집니다. 직접 고칠 수 있습니다.<br>
+          · 입실 예정일이 되면(한국 시간 기준) 다음에 이 화면을 열 때 방의 계약자·사용자·연락처·납부일·금액이 이 사람으로 자동 전환됩니다.<br>
+          · 방이 아직 사용 중이고 퇴실 예정일이 입실 예정일보다 늦으면 자동 전환하지 않고 경고만 보여 줍니다.</p>
+      </div>
+
+      <div class="card" style="margin-top:12px">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <div style="font-weight:900">대기자 명단</div>
-          <span class="muted" style="font-size:12.5px">입실·수정·삭제할 수 있습니다</span>
+          <span class="muted" style="font-size:12.5px">[이 방에 입실예정 배정] · 수정 · 삭제</span>
           <div class="sp" style="flex:1"></div>
           <button class="btn sm" id="btnAddWait">+ 대기자 추가</button>
         </div>
@@ -1212,7 +1309,7 @@ footer.ft .sp{flex:1}
   function mergeData(seed, saved) {
     var out = JSON.parse(JSON.stringify(seed));
     if (!saved) return out;
-    ["rooms", "expense", "waitlist", "smsSent", "contacts", "templates", "moveIn", "savedAt", "account"].forEach(function (k) {
+    ["rooms", "expense", "waitlist", "smsSent", "contacts", "templates", "moveIn", "moveIns", "savedAt", "account"].forEach(function (k) {
       if (saved[k] !== undefined) out[k] = saved[k];
     });
     out.templates = Object.assign({}, seed.templates, saved.templates || {});
@@ -1383,6 +1480,18 @@ footer.ft .sp{flex:1}
 
   /* ================= 관리자 공통 ================= */
   function dnow() { return nowDate(); }
+  function showTab(k) {
+    S.tab = k;
+    $$(".tab").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === k); });
+    ["rooms", "money", "msg", "wait", "sms", "links"].forEach(function (n) {
+      var el = document.getElementById("tab-" + n);
+      if (el) el.classList.toggle("hide", n !== k);
+    });
+    if (k === "msg") renderGen();
+    if (k === "wait") { renderWait(); renderMoveIns(); }
+    if (k === "sms") renderSms();
+    if (k === "links") renderContacts();
+  }
   function occupiedRooms() { return (S.data.rooms || []).filter(function (r) { return occActive(r); }); }
 
   function statsHtml() {
@@ -1412,6 +1521,7 @@ footer.ft .sp{flex:1}
     else if (st === "soon") s += ";background:#b4761a;color:#fff;border:1.5px solid #8a5a09";
     else if (st === "paid") s += ";background:#eaf2ec;color:#1d5a3c;border:1.5px solid #9fc7ae";
     else if (st === "leaving") s += ";background:#fef2f2;color:#a51f17;border:2px dashed #dc2626";
+    else if (st === "vacant" && nextMoveIn(r.id)) s += ";background:#1d5f8b;color:#fff;border:2px solid #164a6c;box-shadow:0 0 0 4px rgba(29,95,139,.2),0 4px 12px rgba(21,74,108,.32)";
     else if (st === "vacant") s += ";background:#dc2626;color:#fff;border:2px solid #991b1b;box-shadow:0 0 0 4px rgba(220,38,38,.22),0 4px 12px rgba(185,28,28,.35)";
     else s += ";background:#2f6b4f;color:#fff;border:1.5px solid #245239";
     return s;
@@ -1424,7 +1534,7 @@ footer.ft .sp{flex:1}
   }
   function paintPinLabels() {
     var pa = $("#planPinsAdmin"); if (!pa) return;
-    $$(".pin-nm", pa).forEach(function (el) { el.remove(); });
+    $$(".pin-nm, .pin-mi", pa).forEach(function (el) { el.remove(); });
     (S.data.rooms || []).forEach(function (r) {
       var nm = pinName(r); if (!nm) return;
       var p = PINS[r.id] || [50, 50];
@@ -1435,8 +1545,23 @@ footer.ft .sp{flex:1}
       sp.textContent = nm; sp.title = nm;
       pa.appendChild(sp);
     });
+    /* 다음 입실자 — 핀 아래에 작게 '1/4 김○○' */
+    (S.data.rooms || []).forEach(function (r) {
+      var mi = nextMoveIn(r.id); if (!mi) return;
+      var p = PINS[r.id] || [50, 50];
+      var sp = document.createElement("span");
+      sp.className = "pin-mi";
+      sp.setAttribute("data-pinmi", r.id);
+      sp.style.left = p[0] + "%";
+      sp.style.top = p[1] + "%";
+      if (p[1] < 12) sp.style.marginTop = "39px";
+      sp.textContent = miDateLabel(mi) + " " + miName(mi);
+      sp.title = miDateLabel(mi) + " " + miName(mi) + " 입실예정";
+      pa.appendChild(sp);
+    });
   }
-  function roomCardClass(st) {
+  function roomCardClass(st, hasMi) {
+    if (hasMi && st === "vacant") return "rc mi-reserved";
     return "rc" + (st === "vacant" ? " vacant" : (st === "leaving" ? " leaving" : ""));
   }
 
@@ -1457,6 +1582,7 @@ footer.ft .sp{flex:1}
       var st = statusOf(r);
       var m = metaOf(r.id);
       var active = occActive(r);
+      var mi = nextMoveIn(r.id);
       var who = active ? esc(r.teacherName || r.userName) : "— 비어 있음 —";
       var who2 = "";
       if (active) {
@@ -1469,31 +1595,37 @@ footer.ft .sp{flex:1}
         who2 = bits.join(" · ");
       } else { who2 = m.dims + " m · " + m.py + "평"; }
       var wait = r.status === "waiting" ? '<span class="badge b-wait">큰방 대기</span>' : "";
-      return '<button class="' + roomCardClass(st) + '" data-openroom="' + r.id + '">' +
+      return '<div class="' + roomCardClass(st, !!mi) + '" data-openroom="' + r.id + '" role="button" tabindex="0">' +
         '<div class="rt"><b>' + r.id + "</b>" + wait +
-        '<span class="badge b-' + (st === "occ" ? "occ" : st) + '">' + STATUS_LABEL[st] + "</span></div>" +
+        '<span class="badge b-' + badgeKey(r, st) + '">' + esc(statusText(r, st)) + "</span></div>" +
         '<div class="who">' + who + "</div>" +
-        '<div class="sub2">' + esc(who2) + "</div></button>";
+        '<div class="sub2">' + esc(who2) + "</div>" +
+        (mi ? '<div class="mi-line">🕒 ' + esc(miRoomLine(r, mi)) + "</div>" : "") +
+        ((!active || mi) ? '<button type="button" class="mi-mini' + (mi ? " on" : "") + '" data-miopen="' + r.id + '">' + (mi ? "입실 예정 수정" : "＋ 입실 예정 등록") + "</button>" : "") +
+        "</div>";
     }).join("");
 
-    renderMoney(); renderGen(); renderWait(); renderSms(); renderContacts(); renderRoomInfo(); renderVacancy(); renderDueBar();
+    renderMoney(); renderGen(); renderWait(); renderSms(); renderContacts(); renderRoomInfo(); renderVacancy(); renderDueBar(); renderMoveIns();
   }
 
-  /* ================= 공실 · 공실 예정 요약 ================= */
+  /* ================= 공실 · 공실 예정 · 입실 예정 요약 ================= */
   function vacancySets() {
-    var vacant = [], soon = [];
+    var vacant = [], soon = [], movein = [];
     (S.data.rooms || []).forEach(function (r) {
       var st = statusOf(r);
       if (st === "vacant") vacant.push(r);
       else if (st === "leaving") soon.push(r);
+      if (nextMoveIn(r.id)) movein.push(r);
     });
-    return { vacant: vacant, soon: soon };
+    return { vacant: vacant, soon: soon, movein: movein };
   }
   function vacChips(list, kind) {
     if (!list.length) return '<span class="vb-none">없음</span>';
     return list.map(function (r) {
-      var label = (kind === "soon" && mdLabel(r.availFrom)) ? r.id + " · " + mdLabel(r.availFrom) + "부터" : r.id;
-      return '<button type="button" class="vb-chip' + (kind === "soon" ? " soon" : "") + '" data-openroom="' + r.id + '">' + label + "</button>";
+      var label = r.id;
+      if (kind === "soon" && mdLabel(r.availFrom)) label = r.id + " · " + mdLabel(r.availFrom) + "부터";
+      if (kind === "movein") { var m = nextMoveIn(r.id); label = r.id + " · " + miDateLabel(m) + " " + miName(m); }
+      return '<button type="button" class="vb-chip' + (kind ? " " + kind : "") + '" data-openroom="' + r.id + '">' + esc(label) + "</button>";
     }).join("");
   }
   function renderVacancy() {
@@ -1507,15 +1639,19 @@ footer.ft .sp{flex:1}
         vacChips(s.vacant) + '</div>' +
         '<div class="vb-group soon">' +
         '<span class="vb-k">공실 예정</span><b class="vb-num">' + s.soon.length + '<small>실</small></b>' +
-        vacChips(s.soon, "soon") + '</div>';
+        vacChips(s.soon, "soon") + '</div>' +
+        '<div class="vb-group movein">' +
+        '<span class="vb-k">입실 예정</span><b class="vb-num">' + s.movein.length + '<small>실</small></b>' +
+        vacChips(s.movein, "movein") + '</div>';
     }
     var card = $("#vacCard");
     if (card) {
       card.innerHTML =
-        '<div class="vb-title">지금 공실 · 공실 예정</div>' +
+        '<div class="vb-title">지금 공실 · 공실 예정 · 입실 예정</div>' +
         '<div class="vb-line"><span class="vb-k">지금 공실</span><b class="vb-num">' + s.vacant.length + '<small>실</small></b> ' + vacChips(s.vacant) + '</div>' +
         '<div class="vb-line"><span class="vb-k">공실 예정</span><b class="vb-num">' + s.soon.length + '<small>실</small></b> ' + vacChips(s.soon, "soon") + '</div>' +
-        '<p class="hintline">방 이름을 누르면 그 방의 상세가 열립니다. 공실 예정은 아래 <b>공실 안내 문자</b>로 대기자에게 바로 보낼 수 있습니다.</p>';
+        '<div class="vb-line"><span class="vb-k" style="color:#164a6c">입실 예정</span><b class="vb-num" style="color:#1d5f8b">' + s.movein.length + '<small>실</small></b> ' + vacChips(s.movein, "movein") + '</div>' +
+        '<p class="hintline">방 이름을 누르면 그 방의 상세가 열립니다. 공실 예정은 아래 <b>공실 안내 문자</b>로, 다음 입실자는 아래 <b>입실 예정</b>에서 체크리스트와 함께 챙기세요.</p>';
     }
   }
 
@@ -1541,6 +1677,342 @@ footer.ft .sp{flex:1}
       '</div>';
   }
 
+  /* ================= 입실 예정 ================= */
+  var MI_CHECKS = [
+    { k: "contract", t: "계약 안내 발송" },
+    { k: "firstPay", t: "첫 입금 확인" },
+    { k: "doorlock", t: "도어락 비번 안내" }
+  ];
+  var MI = { open: false, id: "", waitName: "", waitPhone: "", checks: {}, feeTouched: false, dueTouched: false };
+  var miSeq = 0;
+
+  function moveIns() {
+    if (!S.data) return [];
+    if (!Array.isArray(S.data.moveIns)) S.data.moveIns = [];
+    return S.data.moveIns;
+  }
+  function miById(id) {
+    var all = moveIns();
+    for (var i = 0; i < all.length; i++) if (all[i] && all[i].id === id) return all[i];
+    return null;
+  }
+  function miList() {
+    return moveIns().filter(function (m) { return !!(m && m.room && parseYmd(m.date)); }).sort(function (a, b) {
+      return (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.room < b.room ? -1 : a.room > b.room ? 1 : 0));
+    });
+  }
+  function miToday0(d) { var t = d || nowDate(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  /* 그 방의 가장 가까운(오늘 이후) 입실 예정 */
+  function nextMoveIn(roomId, d) {
+    var t0 = miToday0(d), out = null;
+    miList().forEach(function (m) {
+      if (m.room !== roomId) return;
+      var dt = parseYmd(m.date);
+      if (!dt || dt < t0) return;
+      if (!out || m.date < out.date) out = m;
+    });
+    return out;
+  }
+  function miName(m) { return m ? (String(m.userName || "").trim() || String(m.teacherName || "").trim() || "이름 미입력") : ""; }
+  function miDateLabel(m) { return mdLabel(m && m.date); }
+  function miDday(m) {
+    var dt = parseYmd(m && m.date); if (!dt) return "";
+    var dd = Math.round((dt - miToday0()) / 86400000);
+    return dd === 0 ? "오늘 입실" : (dd > 0 ? "D-" + dd : "D+" + Math.abs(dd));
+  }
+  function miField(m, k) { return m ? String(m[k] == null ? "" : m[k]).trim() : ""; }
+  /* '1/1 퇴실 → 1/4 김○○ 입실예정' */
+  function miRoomLine(r, m) {
+    if (!r) return "";
+    m = m || nextMoveIn(r.id);
+    if (!m) return "";
+    var head = "";
+    if (occActive(r) && mdLabel(r.leaveUntil)) head = mdLabel(r.leaveUntil) + " 퇴실 → ";
+    return head + miDateLabel(m) + " " + miName(m) + " 입실예정";
+  }
+  /* 방 상태 배지 — 공실인데 입실 예정이 있으면 다르게 보여 줍니다 */
+  function badgeKey(r, st) {
+    st = st || statusOf(r);
+    if (st === "vacant" && nextMoveIn(r.id)) return "movein";
+    return st === "occ" ? "occ" : st;
+  }
+  function statusText(r, st) {
+    st = st || statusOf(r);
+    var m = st === "vacant" ? nextMoveIn(r.id) : null;
+    if (m) return miDateLabel(m) + " 입실예정";
+    return STATUS_LABEL[st];
+  }
+  /* flip: 사용 중이라 입실 예정일이 와도 방 정보를 넘길 수 없는 까닭 */
+  function miBlocked(m, d) {
+    var r = roomById(m && m.room);
+    if (!r) return "방 정보를 찾을 수 없습니다";
+    var dt = parseYmd(m.date);
+    if (!dt) return "입실 예정일이 없습니다";
+    if (!occActive(r, d)) return "";
+    if (r.status !== "leaving") return "이 방은 아직 사용중입니다. 퇴실 예정을 먼저 정해 주세요.";
+    var until = parseYmd(r.leaveUntil);
+    if (!until) return "퇴실 예정일이 비어 있습니다. 날짜를 먼저 정해 주세요.";
+    if (until >= dt) return "퇴실 예정일(" + mdLabel(r.leaveUntil) + ")이 입실 예정일(" + miDateLabel(m) + ")보다 늦거나 같습니다.";
+    return "";
+  }
+  /* 입실일이 되었고 방을 넘길 수 있는 상태 */
+  function miReady(m, d) {
+    var dt = parseYmd(m && m.date);
+    if (!dt || dt > miToday0(d)) return false;
+    return !miBlocked(m, d);
+  }
+  function defaultFee(id) {
+    var r = roomById(id);
+    if (r && num(r.fee)) return num(r.fee);
+    return /^S\./.test(String(id || "")) ? 400000 : 380000;   /* 계약 안내 기본: 보통방 38만 · 큰방 40만 */
+  }
+  function defaultDueDay(id, dateStr) {
+    var r = roomById(id), dd = r ? num(r.dueDay) : 0;
+    if (dd >= 1 && dd <= 31) return dd;                      /* 기존 규칙(매달 납부일) */
+    var dt = parseYmd(dateStr);
+    return dt ? dt.getDate() : 1;                            /* 규칙이 없으면 입실일 기준 */
+  }
+  function preferredRoom() {
+    var rs = (S.data && S.data.rooms) || [];
+    var v = rs.filter(function (r) { return statusOf(r) === "vacant" && !nextMoveIn(r.id); })[0];
+    if (v) return v.id;
+    var s = rs.filter(function (r) { return statusOf(r) === "leaving"; })[0];
+    if (s) return s.id;
+    return rs.length ? rs[0].id : "A.1";
+  }
+
+  /* 입실 예정일이 된 건을 방 정보로 옮기고 기록을 정리합니다 */
+  function promoteMoveIn(m, d) {
+    var r = roomById(m.room); if (!r) return false;
+    var t = d || nowDate();
+    r.teacherName = miField(m, "teacherName");
+    r.teacherPhone = miField(m, "teacherPhone");
+    r.userName = miField(m, "userName");
+    r.userPhone = miField(m, "userPhone");
+    r.parentName = miField(m, "parentName");
+    r.parentPhone = miField(m, "parentPhone");
+    r.userRoom = "";
+    if (num(m.fee)) r.fee = num(m.fee);
+    r.dueDay = num(m.dueDay) || defaultDueDay(r.id, m.date);
+    r.status = "occupied";
+    r.leaveUntil = "";
+    r.availFrom = "";
+    r.movedInAt = m.date;
+    r.paid = r.paid || {};
+    if (m.checks && m.checks.firstPay) r.paid[monthKey(t)] = true;   /* 첫 입금 확인했으면 이번 달은 납부 완료 */
+    if (miField(m, "waitName")) {
+      S.data.waitlist = (S.data.waitlist || []).filter(function (w) {
+        return !(String(w.name || "") === miField(m, "waitName") && String(w.phone || "") === miField(m, "waitPhone"));
+      });
+    }
+    return true;
+  }
+  function applyMoveIns(d) {
+    var all = moveIns();
+    if (!all.length) return 0;
+    var keep = [], done = 0;
+    all.forEach(function (m) {
+      if (m && miReady(m, d) && promoteMoveIn(m, d)) done++;
+      else keep.push(m);
+    });
+    if (!done) return 0;
+    S.data.moveIns = keep;
+    save();
+    return done;
+  }
+
+  function renderMoveIns() {
+    var box = $("#miList"); if (!box) return;
+    var list = miList();
+    var cnt = $("#miCount");
+    if (cnt) { cnt.textContent = list.length + "건"; cnt.style.display = list.length ? "" : "none"; }
+    if (!list.length) {
+      box.innerHTML = '<p class="hintline" style="margin-top:10px">아직 입실 예정이 없습니다. 위 <b>+ 입실 예정 추가</b>로 등록하거나,<br>아래 대기자 명단에서 <b>[이 방에 입실예정 배정]</b>을 누르면 바로 올라갑니다.</p>';
+      return;
+    }
+    box.innerHTML = list.map(function (m) {
+      var r = roomById(m.room);
+      var st = r ? statusOf(r) : "vacant";
+      var idArg = esc(m.id);
+      var blocked = miBlocked(m);
+      var who = [];
+      if (miField(m, "teacherName")) who.push("계약자 " + miField(m, "teacherName") + (miField(m, "teacherPhone") ? " " + miField(m, "teacherPhone") : ""));
+      if (miField(m, "userName")) who.push("사용자 " + miField(m, "userName") + (miField(m, "userPhone") ? " " + miField(m, "userPhone") : ""));
+      if (miField(m, "parentName") || miField(m, "parentPhone")) who.push("학부모 " + miField(m, "parentName") + (miField(m, "parentPhone") ? " " + miField(m, "parentPhone") : ""));
+      var money = [];
+      if (num(m.fee)) money.push("월 " + won(num(m.fee)) + "원");
+      if (num(m.dueDay)) money.push("매달 " + num(m.dueDay) + "일");
+      var phone = cleanPhone(miField(m, "userPhone") || miField(m, "teacherPhone") || miField(m, "parentPhone"));
+      return '<div class="mi-card" data-micard="' + idArg + '">' +
+        '<div class="mi-h"><b>' + esc(m.room) + '</b>' +
+        (r && occActive(r) ? '<span class="badge b-' + (st === "occ" ? "occ" : st) + '">' + STATUS_LABEL[st] + '</span>' : '') +
+        '<span class="mi-who">' + esc(miName(m)) + '</span>' +
+        '<span class="mi-date">' + esc(m.date) + " · " + esc(miDday(m)) + '</span></div>' +
+        '<div class="mi-sub"><span class="mi-arrow">' + esc(miRoomLine(r, m)) + '</span></div>' +
+        (who.length ? '<div class="mi-sub">' + esc(who.join(" · ")) + '</div>' : "") +
+        (money.length ? '<div class="mi-sub">' + esc(money.join(" · ")) + '</div>' : "") +
+        (miField(m, "memo") ? '<div class="mi-sub">📝 ' + esc(miField(m, "memo")) + '</div>' : "") +
+        (miField(m, "waitName") ? '<div class="mi-sub" style="color:#1d4f74;font-weight:800">대기자 명단에서 배정</div>' : "") +
+        (blocked && parseYmd(m.date) <= miToday0() ? '<div class="mi-warn">⚠ 입실일이 되었는데 자동으로 넘기지 못했습니다. ' + esc(blocked) + '</div>' :
+          (blocked ? '<div class="mi-warn">⚠ ' + esc(blocked) + '</div>' : '')) +
+        '<div class="mi-chk">' + MI_CHECKS.map(function (c) {
+          var on = !!(m.checks && m.checks[c.k]);
+          return '<button type="button" class="' + (on ? "on" : "") + '" data-michk="' + c.k + '" data-miid="' + idArg + '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? "✓ " : "") + c.t + '</button>';
+        }).join("") + '</div>' +
+        '<div class="mi-acts">' +
+        (phone ? '<a class="lk" href="tel:' + phone + '">📞 전화</a><a class="lk" href="sms:' + phone + '">💬 문자</a>' : "") +
+        '<button type="button" class="btn" data-micopy="contract" data-miid="' + idArg + '">📋 계약 안내</button>' +
+        '<button type="button" class="btn" data-micopy="movein" data-miid="' + idArg + '">📋 입실 안내</button>' +
+        '<button type="button" class="btn" data-miedit="' + idArg + '">수정</button>' +
+        '<button type="button" class="btn danger" data-midel="' + idArg + '">취소</button>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  function miFillForm(rec, preset) {
+    rec = rec || {}; preset = preset || {};
+    var roomId = rec.room || preset.room || preferredRoom();
+    var dateStr = rec.date || preset.date || "";
+    var sel = $("#miRoom");
+    if (sel) {
+      sel.innerHTML = (S.data.rooms || []).map(function (r) {
+        var st = statusOf(r);
+        var tail = st === "vacant" ? "공실" : (st === "leaving" ? "공실 예정 · " + availText(r) : "사용중");
+        var mi2 = nextMoveIn(r.id);
+        if (mi2) tail += " · " + miDateLabel(mi2) + " 입실예정";
+        return '<option value="' + r.id + '">' + r.id + "실 (" + tail + ")</option>";
+      }).join("");
+      sel.value = roomId;
+    }
+    $("#miFormTitle").textContent = rec.id ? (rec.room + "실 입실 예정 수정") : "입실 예정 등록";
+    $("#miDate").value = dateStr;
+    $("#miTName").value = miField(rec, "teacherName") || preset.waitName || "";
+    $("#miTPhone").value = miField(rec, "teacherPhone") || preset.waitPhone || "";
+    $("#miUName").value = miField(rec, "userName");
+    $("#miUPhone").value = miField(rec, "userPhone");
+    $("#miPName").value = miField(rec, "parentName");
+    $("#miPPhone").value = miField(rec, "parentPhone");
+    $("#miFee").value = num(rec.fee) || defaultFee(roomId);
+    $("#miDue").value = num(rec.dueDay) || defaultDueDay(roomId, dateStr);
+    $("#miMemo").value = miField(rec, "memo") || preset.memo || "";
+    MI.id = rec.id || "";
+    MI.waitName = miField(rec, "waitName") || preset.waitName || "";
+    MI.waitPhone = miField(rec, "waitPhone") || preset.waitPhone || "";
+    MI.checks = rec.checks ? JSON.parse(JSON.stringify(rec.checks)) : {};
+    MI.feeTouched = !!num(rec.fee);
+    MI.dueTouched = !!num(rec.dueDay);
+  }
+  function openMiForm(rec, preset) {
+    if (!S.admin) return;
+    closeSheet();
+    closePayPop();
+    showTab("wait");
+    miFillForm(rec, preset);
+    MI.open = true;
+    var card = $("#miFormCard");
+    if (card) card.classList.remove("hide");
+    renderMoveIns();
+    setTimeout(function () {
+      var c = $("#miFormCard");
+      if (c) { try { c.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
+      var d = $("#miDate");
+      if (d) { try { d.focus(); } catch (e) {} }
+    }, 80);
+  }
+  function closeMiForm() {
+    MI.open = false;
+    var c = $("#miFormCard");
+    if (c) c.classList.add("hide");
+  }
+  function saveMiForm() {
+    var room = $("#miRoom") ? $("#miRoom").value : "";
+    var date = String(($("#miDate") || {}).value || "").trim();
+    if (!parseYmd(date)) { toast("입실 예정일을 골라 주세요"); if ($("#miDate")) $("#miDate").focus(); return; }
+    var tname = String(($("#miTName") || {}).value || "").trim();
+    var uname = String(($("#miUName") || {}).value || "").trim();
+    if (!tname && !uname) { toast("이름을 먼저 적어 주세요 (계약자 또는 제자)"); if ($("#miTName")) $("#miTName").focus(); return; }
+    var rec = {
+      id: MI.id || ("mi" + Date.now() + "_" + (++miSeq)),
+      room: room, date: date,
+      teacherName: tname, teacherPhone: String(($("#miTPhone") || {}).value || "").trim(),
+      userName: uname, userPhone: String(($("#miUPhone") || {}).value || "").trim(),
+      parentName: String(($("#miPName") || {}).value || "").trim(), parentPhone: String(($("#miPPhone") || {}).value || "").trim(),
+      fee: num(($("#miFee") || {}).value), dueDay: num(($("#miDue") || {}).value),
+      memo: String(($("#miMemo") || {}).value || "").trim(),
+      checks: (function () { var c = {}; MI_CHECKS.forEach(function (x) { c[x.k] = !!(MI.checks && MI.checks[x.k]); }); return c; })(),
+      waitName: MI.waitName || "", waitPhone: MI.waitPhone || "",
+      at: todayStr()
+    };
+    var all = moveIns();
+    var dup = all.filter(function (m) { return m && m.id !== rec.id && m.room === rec.room && m.date === rec.date; })[0];
+    if (dup) { toast(rec.room + "실 " + miDateLabel(rec) + "에 이미 입실 예정이 있습니다"); return; }
+    if (miReady(rec)) {
+      if (!confirm("입실 예정일이 오늘이거나 지났습니다.\n저장하면 " + rec.room + "실 방 정보가 이 사람으로 바로 바뀝니다.\n계속할까요?")) return;
+    }
+    var idx = -1;
+    all.forEach(function (m, i) { if (m && m.id === rec.id) idx = i; });
+    if (idx >= 0) all[idx] = rec; else all.push(rec);
+    save();
+    closeMiForm();
+    var moved = applyMoveIns();
+    if (moved) {
+      renderAdmin();
+      toast(rec.room + "실 · 입실일이 되어 방 정보를 " + miName(rec) + " 님으로 바꿨어요");
+      return;
+    }
+    renderMoveIns(); renderWait(); renderAdminLight();
+    toast(rec.room + "실 " + miDateLabel(rec) + " " + miName(rec) + " 입실 예정을 저장했어요");
+  }
+  function toggleMiCheck(id, k) {
+    var m = miById(id); if (!m) return;
+    m.checks = m.checks || {};
+    m.checks[k] = !m.checks[k];
+    save();
+    renderMoveIns();
+    var t = "";
+    MI_CHECKS.forEach(function (c) { if (c.k === k) t = c.t; });
+    toast(t + (m.checks[k] ? " 체크했어요" : " 체크를 풀었어요"));
+  }
+  function deleteMi(id) {
+    var m = miById(id); if (!m) return;
+    if (!confirm(m.room + "실 " + miDateLabel(m) + " " + miName(m) + " 입실 예정을 취소할까요?")) return;
+    S.data.moveIns = moveIns().filter(function (x) { return !x || x.id !== id; });
+    save(); closeMiForm(); renderMoveIns(); renderWait(); renderAdminLight();
+    toast("입실 예정을 취소했어요");
+  }
+  function copyMiText(kind, id) {
+    var m = miById(id); if (!m) return;
+    if (kind === "movein") { copy(moveInText(), "입실 안내를 복사했어요"); return; }
+    var txt = String((S.data.templates && S.data.templates.contract) || "")
+      .replace(/\{납부일\}/g, num(m.dueDay) || "○○")
+      .replace(/\{금액\}/g, num(m.fee) ? manwon(num(m.fee)) : "○○");
+    copy(txt, m.room + "실 계약 안내를 복사했어요");
+  }
+  function miWaitRec(w) {
+    var nm = String((w && w.name) || ""), ph = String((w && w.phone) || "");
+    if (!nm) return null;
+    return miList().filter(function (m) {
+      return miField(m, "waitName") === nm && miField(m, "waitPhone") === ph;
+    })[0] || null;
+  }
+  function assignWait(i) {
+    var w = (S.data.waitlist || [])[i]; if (!w) return;
+    var ex = miWaitRec(w);
+    if (ex) { openMiForm(ex, {}); return; }
+    var memo = [w.instrument, w.size ? "희망 " + w.size : "", w.memo].filter(Boolean).join(" · ");
+    openMiForm(null, { room: preferredRoom(), waitName: w.name || "", waitPhone: w.phone || "", memo: "대기자 배정" + (memo ? " · " + memo : "") });
+    toast("방과 입실 예정일을 골라 저장하면 배정이 끝납니다");
+  }
+  function unassignWait(i) {
+    var w = (S.data.waitlist || [])[i]; if (!w) return;
+    var nm = String(w.name || ""), ph = String(w.phone || "");
+    moveIns().forEach(function (m) {
+      if (m && miField(m, "waitName") === nm && miField(m, "waitPhone") === ph) { m.waitName = ""; m.waitPhone = ""; }
+    });
+    save(); renderMoveIns(); renderWait();
+    toast("대기자 배정을 풀었어요");
+  }
+
   /* ================= 방 상세 시트 ================= */
   function openRoom(id) {
     if (!S.admin) return;
@@ -1559,7 +2031,7 @@ footer.ft .sp{flex:1}
       '<span class="sp"></span><button class="x" id="sheetX" aria-label="닫기">✕</button></div>' +
 
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">' +
-      '<span class="badge b-' + (st === "occ" ? "occ" : st) + '" id="sheetBadge">' + STATUS_LABEL[st] + "</span>" +
+      '<span class="badge b-' + badgeKey(r, st) + '" id="sheetBadge">' + esc(statusText(r, st)) + "</span>" +
       '<span class="badge b-dday" id="sheetDday">' + ddayText(r) + "</span></div>" +
 
       '<div class="field"><label>방 상태</label><select data-f="status">' +
@@ -1572,6 +2044,7 @@ footer.ft .sp{flex:1}
         }).join("");
       })() + "</select></div>" +
       leaveBlock(r) +
+      miSheetBlock(r) +
 
       '<div class="contact-block"><div class="cb-h">🧑‍🏫 계약자 · 선생님 <span class="muted">납부·소통 담당</span></div>' +
       '<div class="row2"><div class="field" style="margin-top:0"><label>이름</label><input data-f="teacherName" value="' + esc(r.teacherName) + '" placeholder="예) 김○○"></div>' +
@@ -1688,11 +2161,27 @@ footer.ft .sp{flex:1}
       '<button type="button" data-copy="' + esc(phone) + '">복사</button></div>';
   }
   function closeSheet() { var h = document.getElementById("sheetHost"); if (h) h.innerHTML = ""; }
+  /* 방 상세 안의 입실 예정(다음 입실자) 블록 */
+  function miSheetBlock(r) {
+    var m = nextMoveIn(r.id);
+    var line = "";
+    if (m) {
+      line = '<div class="mi-sub" style="margin-top:3px"><span class="mi-arrow">' + esc(miRoomLine(r, m)) + '</span></div>' +
+        (num(m.fee) ? '<div class="mi-sub">월 ' + won(num(m.fee)) + '원 · 매달 ' + (num(m.dueDay) || 1) + '일</div>' : "") +
+        (miField(m, "memo") ? '<div class="mi-sub">📝 ' + esc(miField(m, "memo")) + '</div>' : "");
+    } else {
+      line = '<div class="mi-sub" style="margin-top:3px">아직 정해진 다음 입실자가 없습니다.</div>';
+    }
+    return '<div style="border:1.5px solid #b7d3e5;background:#f7fbfd;border-radius:12px;padding:10px 11px;margin-top:10px">' +
+      '<div style="font-size:12.5px;font-weight:900;color:#164a6c">🕒 입실 예정</div>' + line +
+      '<div class="actions" style="margin-top:8px"><button type="button" class="btn sm ghost" data-miopen="' + r.id + '">' + (m ? "입실 예정 수정" : "입실 예정 등록") + '</button></div>' +
+      '</div>';
+  }
   function syncSheetBadge(id) {
     var r = roomById(id); if (!r) return;
     var st = statusOf(r);
     var b = $("#sheetBadge"), d = $("#sheetDday");
-    if (b) { b.className = "badge b-" + (st === "occ" ? "occ" : st); b.textContent = STATUS_LABEL[st]; }
+    if (b) { b.className = "badge b-" + badgeKey(r, st); b.textContent = statusText(r, st); }
     if (d) d.textContent = ddayText(r);
     var pb = $("#sheetPaid");
     if (pb) {
@@ -1709,10 +2198,11 @@ footer.ft .sp{flex:1}
         var el = cards.querySelector('[data-openroom="' + r.id + '"]');
         if (!el) return;
         var st = statusOf(r);
-        el.className = roomCardClass(st);
+        var hasMi = !!nextMoveIn(r.id);
+        el.className = roomCardClass(st, hasMi);
         var who = el.querySelector(".who"), sub = el.querySelector(".sub2"), badge = el.querySelector(".badge");
         if (who) who.textContent = occActive(r) ? (r.teacherName || r.userName) : "— 비어 있음 —";
-        if (badge) { badge.className = "badge b-" + (st === "occ" ? "occ" : st); badge.textContent = STATUS_LABEL[st]; }
+        if (badge) { badge.className = "badge b-" + badgeKey(r, st); badge.textContent = statusText(r, st); }
         if (sub) {
           if (occActive(r)) {
             var bits = [];
@@ -1724,6 +2214,26 @@ footer.ft .sp{flex:1}
             sub.textContent = bits.join(" · ");
           } else { var m = metaOf(r.id); sub.textContent = m.dims + " m · " + m.py + "평"; }
         }
+        var ml = el.querySelector(".mi-line");
+        var mini = el.querySelector(".mi-mini");
+        if (hasMi) {
+          if (!ml) {
+            ml = document.createElement("div");
+            ml.className = "mi-line";
+            if (mini) el.insertBefore(ml, mini); else el.appendChild(ml);
+          }
+          ml.textContent = "🕒 " + miRoomLine(r);
+        } else if (ml && ml.parentNode) { ml.parentNode.removeChild(ml); }
+        if (!occActive(r) || hasMi) {
+          if (!mini) {
+            mini = document.createElement("button");
+            mini.type = "button";
+            mini.setAttribute("data-miopen", r.id);
+            el.appendChild(mini);
+          }
+          mini.className = "mi-mini" + (hasMi ? " on" : "");
+          mini.textContent = hasMi ? "입실 예정 수정" : "＋ 입실 예정 등록";
+        } else if (mini && mini.parentNode) { mini.parentNode.removeChild(mini); }
       });
     }
     var pa = $("#planPinsAdmin");
@@ -1735,7 +2245,7 @@ footer.ft .sp{flex:1}
       });
       paintPinLabels();
     }
-    renderMoney(); renderSms(); renderVacancy(); renderDueBar();
+    renderMoney(); renderSms(); renderVacancy(); renderDueBar(); renderMoveIns();
   }
 
   /* ================= 이번 달 입금 알림 ================= */
@@ -2193,9 +2703,15 @@ footer.ft .sp{flex:1}
       box.innerHTML = '<p class="hintline" style="margin-top:10px">아직 등록된 대기자가 없습니다. 오른쪽 위 <b>+ 대기자 추가</b>로 등록하세요.</p>';
     } else {
       box.innerHTML = list.map(function (w, i) {
+        var lk = miWaitRec(w);
+        var assignBtn = lk
+          ? '<span class="badge b-movein">' + esc(lk.room + " · " + miDateLabel(lk) + " 입실예정") + "</span>" +
+            '<button data-miunassign="' + i + '" style="border:1px solid #e0e6ea;background:#fff;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:800;color:#5a6a74">배정 취소</button>'
+          : '<button data-miwait="' + i + '" style="border:1px solid #9cbdd4;background:#f2f8fc;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:800;color:#164a6c">이 방에 입실예정 배정</button>';
         return '<div class="smsrow"><div class="n"><b style="font-size:14.5px">' + (i + 1) + ". " + esc(w.name || "이름 없음") +
           "</b><small>" + esc([w.instrument, w.size, w.phone].filter(Boolean).join(" · ")) + "</small>" +
           (w.memo ? '<small style="color:#8b948e">' + esc(w.memo) + "</small>" : "") + "</div>" +
+          assignBtn +
           '<button class="iconrow" data-wcopy="' + i + '" style="border:1px solid #e3e0d4;background:#fff;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:800;color:#23503c">연락처 복사</button>' +
           '<button data-wedit="' + i + '" style="border:1px solid #e3e0d4;background:#fff;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:800">수정</button>' +
           '<button data-wdel="' + i + '" style="border:1px solid #f0d9d5;background:#fff;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:800;color:#8f2b20">삭제</button></div>';
@@ -2207,6 +2723,8 @@ footer.ft .sp{flex:1}
         var m = metaOf(r.id);
         var st = statusOf(r);
         var tail = st === "vacant" ? "공실" : (st === "leaving" ? "공실 예정 · " + availText(r) : "사용중");
+        var mi = nextMoveIn(r.id);
+        if (mi) tail += " · " + miDateLabel(mi) + " 입실예정";
         return '<option value="' + r.id + '">' + r.id + "실 (" + m.dims + " · " + tail + ")</option>";
       }).join("");
     }
@@ -2303,12 +2821,14 @@ footer.ft .sp{flex:1}
     try { saved = savedRaw ? JSON.parse(savedRaw) : null; } catch (e) { saved = null; }
     S.data = mergeData(seed, saved);
     S.admin = true;
+    var promoted = applyMoveIns();   /* 입실 예정일이 된 건은 방 정보로 옮기고 기록을 정리 */
     $("#publicView").classList.add("hide");
     $("#adminView").classList.remove("hide");
     document.title = "명인국악연습실 · 관리자";
     renderAdmin();
     payDefer = {};
     openPayPop();
+    if (promoted) toast(promoted + "건 · 입실 예정일이 되어 방 정보를 새 입실자로 바꿨어요");
     window.scrollTo(0, 0);
   }
   function exitAdmin() {
@@ -2351,7 +2871,7 @@ footer.ft .sp{flex:1}
       renderRoomInfo();
     }
     var openB = closest("[data-openroom]");
-    if (openB && S.admin) { openRoom(openB.getAttribute("data-openroom")); }
+    if (openB && S.admin && !closest("[data-miopen]")) { openRoom(openB.getAttribute("data-openroom")); }
 
     var cp = closest("[data-copy]");
     if (cp) { copy(cp.getAttribute("data-copy")); }
@@ -2366,19 +2886,28 @@ footer.ft .sp{flex:1}
 
     var tabB = closest(".tab[data-tab]");
     if (tabB) {
-      var k = tabB.getAttribute("data-tab");
-      S.tab = k;
-      $$(".tab").forEach(function (b) { b.classList.toggle("on", b === tabB); });
-      ["rooms", "money", "msg", "wait", "sms", "links"].forEach(function (n) {
-        var el = document.getElementById("tab-" + n);
-        if (el) el.classList.toggle("hide", n !== k);
-      });
-      if (k === "msg") renderGen();
-      if (k === "wait") renderWait();
-      if (k === "sms") renderSms();
-      if (k === "links") renderContacts();
+      showTab(tabB.getAttribute("data-tab"));
       window.scrollTo(0, 0);
     }
+
+    var miOpen = closest("[data-miopen]");
+    if (miOpen && S.admin) {
+      var wantRoom = miOpen.getAttribute("data-miopen");
+      openMiForm(nextMoveIn(wantRoom) || null, { room: wantRoom });
+      return;
+    }
+    var miChk = closest("[data-michk]");
+    if (miChk) { toggleMiCheck(miChk.getAttribute("data-miid"), miChk.getAttribute("data-michk")); return; }
+    var miEdit = closest("[data-miedit]");
+    if (miEdit) { openMiForm(miById(miEdit.getAttribute("data-miedit")), {}); return; }
+    var miDel = closest("[data-midel]");
+    if (miDel) { deleteMi(miDel.getAttribute("data-midel")); return; }
+    var miCopy = closest("[data-micopy]");
+    if (miCopy) { copyMiText(miCopy.getAttribute("data-micopy"), miCopy.getAttribute("data-miid")); return; }
+    var miWait = closest("[data-miwait]");
+    if (miWait) { assignWait(+miWait.getAttribute("data-miwait")); return; }
+    var miUnassign = closest("[data-miunassign]");
+    if (miUnassign) { unassignWait(+miUnassign.getAttribute("data-miunassign")); return; }
 
     var gt = closest("[data-gen]");
     if (gt) {
@@ -2442,10 +2971,19 @@ footer.ft .sp{flex:1}
     if (t.id === "genRoom") { S.gen.room = t.value; renderGen(); }
     if (t.id === "vacRoom") { setVacText(); }
     if (t.id === "vacWait") { setVacText(); }
+    if (t.id === "miRoom") {
+      if (!MI.feeTouched && $("#miFee")) $("#miFee").value = defaultFee(t.value);
+      if (!MI.dueTouched && $("#miDue")) $("#miDue").value = defaultDueDay(t.value, $("#miDate") ? $("#miDate").value : "");
+    }
+    if (t.id === "miDate") {
+      if (!MI.dueTouched && $("#miDue")) $("#miDue").value = defaultDueDay($("#miRoom") ? $("#miRoom").value : "", t.value);
+    }
   });
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (t.id === "smsText") { }
+    if (t.id === "miFee") { MI.feeTouched = true; }
+    if (t.id === "miDue") { MI.dueTouched = true; }
     if (t.id === "expLabel") { S.data.expense.label = t.value; save(); renderMoney(); }
     if (t.id === "expAmount") { S.data.expense.amount = num(t.value); save(); renderMoney(); }
     if (t.id === "expDue") { S.data.expense.dueDay = num(t.value); save(); renderMoney(); }
@@ -2540,8 +3078,14 @@ footer.ft .sp{flex:1}
       if (!p) { toast("이 방에 등록된 연락처가 없습니다"); return; }
       location.href = "sms:" + p + "?body=" + encodeURIComponent($("#genOut").value);
     };
-    var aw = $("#btnAddWait");
-    if (aw) aw.onclick = function () {
+    var ami = $("#btnAddMi");
+    if (ami) ami.onclick = function () { openMiForm(null, {}); };
+    var mis = $("#miSave");
+    if (mis) mis.onclick = saveMiForm;
+    var mic = $("#miClose");
+    if (mic) mic.onclick = closeMiForm;
+
+    var aw = $("#btnAddWait");    if (aw) aw.onclick = function () {
       var name = prompt("대기자 이름"); if (!name) return;
       var inst = prompt("악기", "") || "";
       var phone = prompt("연락처", "") || "";
@@ -2582,6 +3126,14 @@ footer.ft .sp{flex:1}
 
     window.addEventListener("hashchange", tryAdminFromHash);
     document.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        var el = e.target;
+        if (el && el.getAttribute && el.getAttribute("role") === "button" && el.hasAttribute("data-openroom")) {
+          e.preventDefault();
+          openRoom(el.getAttribute("data-openroom"));
+        }
+        return;
+      }
       if (e.key !== "Escape") return;
       var host = document.getElementById("payHost");
       if (host && host.firstChild) deferAllPay();
