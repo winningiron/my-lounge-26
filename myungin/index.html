@@ -481,10 +481,10 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;line-height:1.12;letter-spacing:-.01em
 }
-.tl-id{font-weight:900;font-size:clamp(7px,calc(var(--tu) * 1.45),15px);opacity:.94;letter-spacing:.02em}
-.tl-nm{font-weight:900;font-size:clamp(8px,calc(var(--tu) * 1.8),19px);white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.tl-id{font-weight:900;font-size:calc(clamp(7px,calc(var(--tu) * 1.45),15px) * var(--fit,1));opacity:.94;letter-spacing:.02em}
+.tl-nm{font-weight:900;font-size:calc(clamp(8px,calc(var(--tu) * 1.8),19px) * var(--fit,1));white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .tl-mi{
-  font-weight:800;font-size:clamp(6.5px,calc(var(--tu) * 1.3),13px);opacity:.96;
+  font-weight:800;font-size:calc(clamp(6.5px,calc(var(--tu) * 1.3),13px) * var(--fit,1));opacity:.96;
   white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
   margin-top:.18em;padding:.05em .34em;border-radius:99px
 }
@@ -494,6 +494,7 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .tl.st-occ .tl-mi,.tl.st-soon .tl-mi,.tl.st-late .tl-mi,.tl.st-vacant .tl-mi,.tl.st-mi .tl-mi{background:rgba(255,255,255,.2)}
 .tl.st-paid .tl-mi{background:rgba(29,90,60,.13)}
 .tl.st-leaving .tl-mi{background:rgba(220,38,38,.13)}
+.tl.tcut{overflow:hidden}
 @media(max-width:760px){
   #tab-rooms .plan-wrap{margin-left:-20px;margin-right:-20px;border-left:0;border-right:0;border-radius:0}
   .tl-mi{padding:0 .2em}
@@ -1613,20 +1614,105 @@ footer.ft .sp{flex:1}
   }
   function tileLabelHtml(r) {
     var info = quadInfo(r.id), mi = nextMoveIn(r.id);
-    /* 입실 예정 줄이 있으면 카드 안쪽으로 조금 올려 바깥으로 삐져나오지 않게 */
-    var ty = info.c[1] - (mi ? info.bbox[3] * 0.06 : 0);
+    var ty = info.c[1];
     var l = (info.c[0] / PLAN_W * 100).toFixed(2), t = (ty / PLAN_H * 100).toFixed(2);
     var w = (info.bbox[2] * 0.86 / PLAN_W * 100).toFixed(2);
-    return '<div class="tl st-' + tileKey(r) + '" style="left:' + l + '%;top:' + t + '%;width:' + w + '%">' +
+    return '<div class="tl st-' + tileKey(r) + '" data-tlroom="' + r.id + '" data-cx="' + info.c[0].toFixed(1) +
+      '" data-cy="' + ty.toFixed(1) + '" data-w="' + w + '" style="left:' + l + '%;top:' + t + '%;width:' + w + '%">' +
       '<div class="tl-id">' + esc(r.id) + '</div>' +
       '<div class="tl-nm">' + esc(tileWho(r)) + '</div>' +
       (mi ? '<div class="tl-mi">' + esc(miDateLabel(mi) + " " + miName(mi)) + '</div>' : "") +
       '</div>';
   }
+  /* 이름표 글자가 카드(사각형) 밖으로 나가지 않도록 폭·글자 크기를 맞춘다.
+     좁은 폰에서 다 안 들어가면 입실예정 줄 → 글자 크기 순으로 양보한다. */
+  function inPoly(poly, x, y) {
+    var on = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) on = !on;
+    }
+    return on;
+  }
+  function kidsBox(el) {
+    var r = null;
+    $$(".tl-id, .tl-nm, .tl-mi", el).forEach(function (c) {
+      if (c.classList.contains("hide")) return;
+      var b = c.getBoundingClientRect();
+      if (!b.width || !b.height) return;
+      if (!r) r = { l: b.left, t: b.top, r: b.right, b: b.bottom };
+      else {
+        if (b.left < r.l) r.l = b.left;
+        if (b.top < r.t) r.t = b.top;
+        if (b.right > r.r) r.r = b.right;
+        if (b.bottom > r.b) r.b = b.bottom;
+      }
+    });
+    return r;
+  }
+  /* 줄 높이·자간 여백을 뺀 '글자가 실제로 차지하는 상자'로 카드 안쪽인지 본다 */
+  function inkBox(b) {
+    var w = b.r - b.l, h = b.b - b.t;
+    return { l: b.l + w * 0.04, r: b.r - w * 0.04, t: b.t + h * 0.14, b: b.b - h * 0.14 };
+  }
+  function boxInPoly(poly, box) {
+    var b = inkBox(box);
+    return inPoly(poly, b.l, b.t) && inPoly(poly, b.r, b.t) &&
+      inPoly(poly, b.l, b.b) && inPoly(poly, b.r, b.b);
+  }
+  /* 그래도 다 안 들어가면 카드 모양으로 잘라 카드 밖으로 글자가 새지 않게 한다 */
+  function clipLabelToPoly(el, poly) {
+    var r = el.getBoundingClientRect();
+    if (!r.width) return;
+    var pts = poly.map(function (p) {
+      return (p[0] - r.left).toFixed(1) + "px " + (p[1] - r.top).toFixed(1) + "px";
+    }).join(",");
+    el.style.clipPath = "polygon(" + pts + ")";
+  }
+  function tryFitLabel(el, poly, base, floor) {
+    var fs = [1, 0.93, 0.86, 0.79, 0.72], i, j, w, b;
+    for (i = 0; i < fs.length; i++) {
+      if (fs[i] < floor) break;
+      el.style.setProperty("--fit", fs[i].toFixed(3));
+      w = base;
+      for (j = 0; j < 7; j++) {
+        el.style.width = w.toFixed(1) + "px";
+        b = kidsBox(el);
+        if (b && boxInPoly(poly, b)) return true;
+        w *= 0.88;
+        if (w < base * 0.38) break;
+      }
+    }
+    return false;
+  }
+  function fitPlanLabels() {
+    var wrap = $("#tab-rooms .plan-wrap"); if (!wrap || !wrap.clientWidth) return;
+    var wr = wrap.getBoundingClientRect();
+    if (!wr.width || !wr.height) return;
+    var sx = wr.width / PLAN_W, sy = wr.height / PLAN_H;
+    $$(".tl", wrap).forEach(function (el) {
+      var q = ROOM_QUADS[el.getAttribute("data-tlroom")] || [];
+      if (q.length < 3) return;
+      var poly = q.map(function (p) { return [wr.left + p[0] * sx, wr.top + p[1] * sy]; });
+      var host = el.parentNode;
+      var base = host.clientWidth * parseFloat(el.getAttribute("data-w")) / 100;
+      if (!base) return;
+      var mi = el.querySelector(".tl-mi"), idEl = el.querySelector(".tl-id");
+      el.classList.remove("tcut");
+      el.style.clipPath = "";
+      if (mi) mi.classList.remove("hide");
+      if (idEl) idEl.classList.remove("hide");
+      var ok = tryFitLabel(el, poly, base, 0.9);
+      if (!ok && mi) { mi.classList.add("hide"); ok = tryFitLabel(el, poly, base, 0.9); }
+      if (!ok) ok = tryFitLabel(el, poly, base, 0.66);
+      if (!ok) { el.classList.add("tcut"); el.style.width = base.toFixed(1) + "px"; clipLabelToPoly(el, poly); }
+    });
+  }
   function syncPlanUnit() {
     var w = $("#tab-rooms .plan-wrap"); if (!w) return;
     var pw = w.clientWidth;
     if (pw > 40) w.style.setProperty("--tu", (pw / 100) + "px");
+    try { fitPlanLabels(); } catch (e) {}
   }
   function paintPlanTiles() {
     var pa = $("#planPinsAdmin"); if (!pa || !S.data) return;
