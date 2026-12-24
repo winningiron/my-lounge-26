@@ -1,14 +1,14 @@
 /* 명인국악연습실 서비스 워커 — scope: /myungin/ */
-const CACHE_NAME = 'myungin-lounge-v1';
+const CACHE_NAME = 'myungin-lounge-v2';
 const CACHE_PREFIX = 'myungin-lounge-';
 const SCOPE_ROOT = '/myungin/';
 const PRECACHE = [
   '/myungin/',
-  '/myungin/manifest.json?v=1',
-  '/myungin/assets/icons/icon-192.png?v=1',
-  '/myungin/assets/icons/icon-512.png?v=1',
-  '/myungin/assets/icons/icon-192-maskable.png?v=1',
-  '/myungin/assets/icons/icon-512-maskable.png?v=1'
+  '/myungin/manifest.json?v=2',
+  '/myungin/assets/icons/icon-192.png?v=2',
+  '/myungin/assets/icons/icon-512.png?v=2',
+  '/myungin/assets/icons/icon-192-maskable.png?v=2',
+  '/myungin/assets/icons/icon-512-maskable.png?v=2'
 ];
 
 self.addEventListener('install', (event) => {
